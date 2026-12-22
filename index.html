@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="bloodmoon">
+<html lang="en" dir="ltr" data-theme="bloodmoon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Ashen Archive — Sanctuary of the Fallen</title>
-<meta name="description" content="The Ashen Archive is the ultimate Soulslike companion, featuring smart build planners, AR calculators, boss weakness guides, fail-safe quest trackers, speedrun splits, and interactive lore maps for 34+ dark fantasy games.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/%3E%3C/svg%3E">
+<meta name="description" content="The Ashen Archive is the ultimate Soulslike companion: smart build planner with auto-optimizer, boss weakness guides, fail-safe quest trackers, speedrun splits, and lore archives across 34 dark fantasy realms.">
 <meta name="keywords" content="Soulslike wiki, Elden Ring build planner, Bloodborne lore, Dark Souls 3 quest tracker, boss death counter, speedrun splits, Lies of P guide, Black Myth Wukong">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://ashenarchive.com/">
+<link rel="canonical" href="https://ata066.github.io/ashen-archive/">
 <meta property="og:title" content="The Ashen Archive — Sanctuary of the Fallen">
-<meta property="og:description" content="Build planners, fail-safe quest trackers, boss weaknesses, Lore Nexus, and speedrun splits across 34 Soulslike realms.">
+<meta property="og:description" content="Smart build planners, fail-safe quest trackers, boss weaknesses, and speedrun splits across 34 Soulslike realms.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ashenarchive.com/">
+<meta property="og:url" content="https://ata066.github.io/ashen-archive/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Ashen Archive — Sanctuary of the Fallen">
 <meta name="twitter:description" content="The standalone Soulslike companion & guide hub.">
@@ -20,17 +21,16 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "The Ashen Archive",
-  "url": "https://ashenarchive.com/",
+  "url": "https://ata066.github.io/ashen-archive/",
   "description": "Standalone Soulslike guide, build planner, boss tracker, and lore encyclopedia.",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://ashenarchive.com/?q={search_term_string}",
+    "target": "https://ata066.github.io/ashen-archive/?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 }
 </script>
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <style>
 :root {
@@ -48,6 +48,8 @@
   --ok: #2e5a2e;
   --no: #5a2323;
   --hi: #7c6820;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-head: Cinzel, serif;
   color-scheme: dark;
   box-sizing: border-box;
 }
@@ -64,12 +66,20 @@
   --glow: rgba(217, 119, 6, 0.45);
   --fog: rgba(217, 119, 6, 0.06);
 }
+html[lang="fa"] {
+  --font-body: Vazirmatn, Tahoma, sans-serif;
+  --font-head: Vazirmatn, Tahoma, sans-serif;
+}
+html[lang="ja"] {
+  --font-body: "Noto Serif JP", Inter, sans-serif;
+  --font-head: "Noto Serif JP", serif;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; width: 100%; overflow: hidden; }
 body {
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.5 Inter, system-ui, sans-serif;
+  font: 14px/1.55 var(--font-body);
   display: flex;
   transition: background .4s, color .4s;
 }
@@ -83,7 +93,7 @@ body::before {
   z-index: 0;
 }
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .8; }
-h1, h2, h3, h4 { font-family: Cinzel, serif; color: var(--gold); letter-spacing: .03em; }
+h1, h2, h3, h4 { font-family: var(--font-head); color: var(--gold); letter-spacing: .02em; }
 i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
 
 /* Sidebar */
@@ -92,7 +102,7 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
   z-index: 20;
   width: 270px;
   background: var(--panel);
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   transition: width .25s ease, transform .25s ease;
@@ -107,23 +117,23 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
   cursor: pointer;
 }
 .brand-title {
-  font: 700 1.05rem Cinzel, serif;
+  font: 700 1.02rem var(--font-head);
   color: var(--gold);
-  line-height: 1.1;
+  line-height: 1.15;
   white-space: nowrap;
 }
 .brand-sub {
-  font: 500 .62rem Inter;
+  font: 500 .62rem var(--font-body);
   text-transform: uppercase;
-  letter-spacing: .12em;
+  letter-spacing: .1em;
   color: var(--mute);
 }
 .col .brand-title, .col .brand-sub { display: none; }
 #nav { flex: 1; overflow-y: auto; padding: 10px 8px; }
 .nav-sec {
-  font: 600 .66rem Inter;
+  font: 600 .66rem var(--font-body);
   text-transform: uppercase;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
   color: var(--mute);
   padding: 14px 10px 4px;
   white-space: nowrap;
@@ -141,7 +151,7 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
   border-radius: 8px;
   cursor: pointer;
   font: inherit;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   position: relative;
   transition: background .15s, color .15s;
@@ -151,7 +161,7 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
 .col .it { justify-content: center; padding: 11px 0; }
 .col .it span {
   position: absolute;
-  left: 72px;
+  inset-inline-start: 72px;
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 5px 12px;
@@ -164,7 +174,7 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
 }
 .col .it:hover span { opacity: 1; }
 
-/* User Crest in Sidebar Dock */
+/* User Crest & Dock */
 .user-crest-bar {
   padding: 12px;
   border-top: 1px solid var(--line);
@@ -192,23 +202,33 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
 .dock {
   display: flex;
   gap: 6px;
-  padding: 8px 12px 10px;
+  padding: 8px 10px 10px;
   border-top: 1px solid rgba(255,255,255,0.05);
   justify-content: space-around;
+  align-items: center;
 }
 .ib {
   background: none;
   border: 1px solid var(--line);
   color: var(--gold);
   border-radius: 8px;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: .15s;
 }
 .ib:hover { box-shadow: 0 0 12px -2px var(--glow); background: rgba(255,255,255,0.05); }
+.lang-sel {
+  width: auto !important;
+  padding: 5px 6px !important;
+  font-size: .75rem !important;
+  font-weight: 600;
+  color: var(--gold) !important;
+  cursor: pointer;
+}
+.col .lang-sel { display: none; }
 
 /* Main Content Views */
 #main {
@@ -229,8 +249,8 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
   color: var(--mute);
   font-size: .9rem;
   font-style: italic;
-  border-left: 2px solid var(--accent);
-  padding-left: 12px;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 12px;
 }
 
 /* Cards & UI elements */
@@ -275,12 +295,12 @@ i[data-lucide], svg.lucide { width: 18px; height: 18px; flex: none; }
   background: #0f0c13;
 }
 .btn {
-  font: 600 .86rem Cinzel, serif;
+  font: 600 .85rem var(--font-head);
   background: transparent;
   color: var(--gold);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 9px 16px;
+  padding: 9px 15px;
   cursor: pointer;
   transition: .15s;
   display: inline-flex;
@@ -312,7 +332,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--gold); }
   padding: 9px 0;
 }
 .row span:first-child { color: var(--mute); font-size: .8rem; text-transform: uppercase; }
-.row b { font-family: Cinzel, serif; color: var(--gold); text-align: right; }
+.row b { font-family: var(--font-head); color: var(--gold); text-align: end; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .chip {
   background: var(--panel);
@@ -326,7 +346,6 @@ select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 }
 .chip.on { background: var(--accent2); color: #fff; border-color: transparent; }
 
-/* Game selector */
 .game-badge {
   display: flex;
   align-items: center;
@@ -339,15 +358,14 @@ select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 }
 .game-badge select { border: 0; background: transparent; padding: 0; font-weight: 600; color: var(--gold); cursor: pointer; }
 
-/* Stats box */
 .st { display: flex; justify-content: space-around; text-align: center; gap: 10px; flex-wrap: wrap; }
-.st div b { display: block; font: 700 1.4rem Cinzel, serif; color: var(--gold); margin-bottom: 2px; }
+.st div b { display: block; font: 700 1.4rem var(--font-head); color: var(--gold); margin-bottom: 2px; }
 .st div { color: var(--mute); font-size: .8rem; }
 
 /* Build Planner */
 .sl { display: grid; grid-template-columns: 115px 1fr 40px 85px; gap: 10px; align-items: center; margin: 8px 0; font-size: .85rem; }
 input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-.ar-total { font: 700 2.8rem Cinzel, serif; color: var(--gold); text-shadow: 0 0 20px var(--glow); text-align: center; margin: 12px 0; }
+.ar-total { font: 700 2.8rem var(--font-head); color: var(--gold); text-shadow: 0 0 20px var(--glow); text-align: center; margin: 12px 0; }
 .cap-badge { font-size: .68rem; padding: 2px 6px; border-radius: 4px; text-align: center; font-weight: 600; text-transform: uppercase; }
 .cap-soft { background: rgba(217, 119, 6, 0.25); color: #fbbf24; border: 1px solid rgba(217, 119, 6, 0.4); }
 .cap-hard { background: rgba(168, 35, 51, 0.3); color: #f87171; border: 1px solid rgba(168, 35, 51, 0.5); }
@@ -382,9 +400,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   gap: 12px;
   align-items: flex-start;
   padding: 12px 0;
-  border-left: 2px solid var(--line);
-  padding-left: 14px;
-  margin-left: 6px;
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 14px;
+  margin-inline-start: 6px;
   position: relative;
 }
 .step-item input[type=checkbox] {
@@ -397,11 +415,11 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 .pnr-badge {
   background: #7a1010;
   color: #ffcccc;
-  font: 700 .65rem Inter;
+  font: 700 .65rem var(--font-body);
   padding: 2px 8px;
   border-radius: 99px;
-  margin-left: 8px;
-  letter-spacing: .06em;
+  margin-inline-start: 8px;
+  letter-spacing: .04em;
   display: inline-block;
 }
 .pnr-warn { color: #f87171; font-size: .8rem; margin-top: 4px; }
@@ -413,7 +431,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
 /* Death Counter */
 .death-num {
-  font: 700 4.2rem Cinzel, serif;
+  font: 700 4.2rem var(--font-head);
   color: var(--gold);
   text-align: center;
   text-shadow: 0 0 24px var(--glow);
@@ -422,16 +440,43 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 }
 .pop { transform: scale(1.18); }
 
-/* In-game Lore Quote Box */
+/* Cinematic Banner (YOU DIED / GREAT ENEMY FELLED) */
+#cine-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+#cine-banner.show { opacity: 1; }
+.cine-strip {
+  width: 100%;
+  padding: 28px 16px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.88) 25%, rgba(0,0,0,0.88) 75%, transparent);
+  text-align: center;
+  font: 700 clamp(2rem, 6vw, 4.2rem) Cinzel, serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  transform: scale(0.94);
+  transition: transform 1.2s ease;
+}
+#cine-banner.show .cine-strip { transform: scale(1.04); }
+.cine-died { color: #b91c1c; text-shadow: 0 0 28px rgba(185, 28, 28, 0.7); }
+.cine-slain { color: #eab308; text-shadow: 0 0 28px rgba(234, 179, 8, 0.7); }
+
+/* Lore Quote Box */
 .lore-box {
   background: rgba(0,0,0,0.45);
-  border-left: 3px solid var(--gold);
+  border-inline-start: 3px solid var(--gold);
   padding: 14px 18px;
   margin: 14px 0;
-  font-family: Cinzel, serif;
+  font-family: var(--font-head);
   font-style: italic;
   font-size: .88rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: #d1d5db;
 }
 
@@ -452,93 +497,9 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   font-size: .85rem;
   align-items: center;
 }
-.split-row.active-split { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); }
+.split-row.active-split { background: rgba(255,255,255,0.05); border-inline-start: 3px solid var(--accent); }
 .diff-ahead { color: #4ade80; font-weight: 600; }
 .diff-behind { color: #f87171; font-weight: 600; }
-
-/* Lore Nexus Web */
-.nexus-canvas-wrap {
-  position: relative;
-  width: 100%;
-  height: 400px;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.03), rgba(0,0,0,0.6));
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.nexus-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  background: var(--panel);
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  padding: 7px 13px;
-  border-radius: 99px;
-  font: 600 .78rem Cinzel, serif;
-  cursor: pointer;
-  z-index: 5;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.7);
-  transition: .2s;
-  white-space: nowrap;
-}
-.nexus-node:hover, .nexus-node.sel {
-  background: var(--accent2);
-  color: #fff;
-  transform: translate(-50%, -50%) scale(1.1);
-  box-shadow: 0 0 18px var(--glow);
-}
-
-/* Soapstone Message Preview */
-.soapstone-preview {
-  background: linear-gradient(180deg, rgba(15,12,18,0.95), rgba(8,7,11,0.98));
-  border: 1px solid var(--gold);
-  border-left: 4px solid var(--accent);
-  border-right: 4px solid var(--accent);
-  padding: 18px 24px;
-  margin: 14px 0;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 0 25px rgba(0,0,0,0.8);
-}
-
-/* Tier List Maker */
-.tier-row {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  margin-bottom: 8px;
-  min-height: 58px;
-  background: var(--panel);
-}
-.tier-label {
-  width: 60px;
-  display: grid;
-  place-items: center;
-  font: 700 1.4rem Cinzel, serif;
-  color: #fff;
-  flex: none;
-}
-.tier-items {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px;
-  align-items: center;
-}
-.tier-chip {
-  background: var(--panel-card);
-  border: 1px solid var(--line);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: .8rem;
-  cursor: grab;
-  user-select: none;
-  transition: .15s;
-}
-.tier-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
 
 /* Modals */
 .modal-overlay {
@@ -582,34 +543,37 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   #mobile-bar { display: flex; }
   #side {
     position: fixed;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline-start: 0;
     width: 275px !important;
     transform: translateX(-100%);
     z-index: 40;
     box-shadow: 4px 0 24px rgba(0,0,0,0.85);
   }
-  .open #side { transform: none; }
+  html[dir="rtl"] #side { transform: translateX(100%); }
+  .open #side { transform: none !important; }
   .open #scrim { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 35; }
   #main { height: 100%; padding-top: 70px; }
   .col #side { width: 275px; }
   .col .it span { position: static; opacity: 1; pointer-events: auto; padding: 0; border: 0; background: transparent; }
   .col .brand-title, .col .brand-sub, .col .user-meta { display: block; }
+  .col .lang-sel { display: block; }
   .sl { grid-template-columns: 90px 1fr 34px 70px; }
 }
 
-/* Andre of Astora Pixel Easter Egg */
+/* Andre of Astora 2.5D Pixel Easter Egg */
 #andre-egg {
   position: fixed;
   z-index: 60;
-  width: 96px;
-  height: 96px;
+  width: 108px;
+  height: 108px;
   cursor: pointer;
   user-select: none;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px) scale(0.9);
+  transform: translateY(12px) scale(0.88);
   transition: opacity .35s ease, transform .35s ease;
-  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.85));
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.9));
 }
 #andre-egg.show {
   opacity: 1;
@@ -624,8 +588,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 }
 #andre-close {
   position: absolute;
-  top: -8px;
-  right: -8px;
+  top: -6px;
+  right: -6px;
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -652,61 +616,87 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 }
 #andre-tip {
   position: absolute;
-  bottom: 100%;
+  bottom: 102%;
   left: 50%;
   transform: translateX(-50%);
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid var(--gold);
   color: var(--gold);
-  font: 600 .65rem Cinzel, serif;
+  font: 600 .68rem Cinzel, serif;
   white-space: nowrap;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 6px;
   margin-bottom: 4px;
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.8);
 }
 #andre-egg:hover #andre-tip {
   opacity: 1;
 }
-#andre-hammer {
-  transform-origin: 20px 21px;
-  animation: andreStrike 0.9s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Articulated Arm + Shoulder + Glove + Hammer strike */
+#andre-arm-group {
+  transform-origin: 21px 13px;
+  animation: andreArmStrike 0.92s infinite cubic-bezier(0.25, 0.85, 0.25, 1);
 }
-@keyframes andreStrike {
-  0%, 15% { transform: rotate(-42deg); }
-  28%, 42% { transform: rotate(4deg); }
-  100% { transform: rotate(-42deg); }
+@keyframes andreArmStrike {
+  0%, 16% { transform: rotate(-44deg); }
+  28%, 40% { transform: rotate(6deg); }
+  100% { transform: rotate(-44deg); }
 }
+/* Subtle torso lean synced with arm */
+#andre-torso-group {
+  transform-origin: 16px 22px;
+  animation: andreTorsoLean 0.92s infinite ease-in-out;
+}
+@keyframes andreTorsoLean {
+  0%, 16% { transform: translateY(-0.6px); }
+  28%, 40% { transform: translateY(0.8px); }
+  100% { transform: translateY(-0.6px); }
+}
+/* Anvil micro-shake on hammer impact */
+#andre-anvil-group {
+  animation: andreAnvilShake 0.92s infinite;
+}
+@keyframes andreAnvilShake {
+  0%, 26% { transform: translate(0, 0); }
+  29% { transform: translate(0.7px, 0.6px); }
+  33% { transform: translate(-0.5px, 0); }
+  38%, 100% { transform: translate(0, 0); }
+}
+/* Warm 2.5D forge glow on impact */
+#andre-forge-glow {
+  opacity: 0.25;
+  animation: andreForgeGlow 0.92s infinite ease-out;
+}
+@keyframes andreForgeGlow {
+  0%, 25% { opacity: 0.2; }
+  29% { opacity: 0.95; }
+  60%, 100% { opacity: 0.2; }
+}
+/* Sparks */
 .andre-spark {
   opacity: 0;
-  animation: andreSpark 0.9s infinite ease-out;
+  animation: andreSpark 0.92s infinite ease-out;
 }
-.andre-spark.s2 { animation-delay: 0.03s; }
+.andre-spark.s2 { animation-delay: 0.04s; }
 @keyframes andreSpark {
-  0%, 25% { opacity: 0; transform: translate(0, 0); }
+  0%, 26% { opacity: 0; transform: translate(0, 0); }
   30% { opacity: 1; transform: translate(0, 0); }
-  65% { opacity: 0; transform: translate(var(--dx, 3px), var(--dy, -4px)); }
+  70% { opacity: 0; transform: translate(var(--dx, 4px), var(--dy, -5px)); }
   100% { opacity: 0; }
 }
-#andre-glow {
-  animation: andreGlow 0.9s infinite ease-in-out;
-}
-@keyframes andreGlow {
-  0%, 24% { opacity: 0.55; }
-  30% { opacity: 1; }
-  100% { opacity: 0.55; }
-}
-
 </style>
 </head>
 <body>
 
+<div id="cine-banner" aria-hidden="true"><div class="cine-strip" id="cine-text">YOU DIED</div></div>
+
 <div id="mobile-bar">
   <div style="display:flex;align-items:center;gap:10px">
     <button class="ib" id="btn-burger" aria-label="Menu"><i data-lucide="menu"></i></button>
-    <b style="font-family:Cinzel,serif;color:var(--gold);font-size:.95rem">ASHEN ARCHIVE</b>
+    <b style="font-family:var(--font-head);color:var(--gold);font-size:.95rem">ASHEN ARCHIVE</b>
   </div>
   <div style="display:flex;gap:8px">
     <button class="ib" id="m-profile" title="Player Crest"><i data-lucide="user"></i></button>
@@ -721,7 +711,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     <i data-lucide="flame" style="color:var(--accent);width:24px;height:24px"></i>
     <div>
       <div class="brand-title">THE ASHEN ARCHIVE</div>
-      <div class="brand-sub">Sanctuary of the Fallen</div>
+      <div class="brand-sub" data-i18n="brand_sub">Sanctuary of the Fallen</div>
     </div>
   </div>
   <div class="game-badge" style="margin:10px 10px 0;">
@@ -729,31 +719,27 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     <select id="active-game-select"></select>
   </div>
   <nav id="nav">
-    <div class="nav-sec">Sanctuary</div>
-    <button class="it on" data-view="home"><i data-lucide="compass"></i><span>Sanctuary Portal (Home)</span></button>
-    <button class="it" data-view="dash"><i data-lucide="layout-dashboard"></i><span>Dashboard &amp; Progress</span></button>
-    <button class="it" data-view="dle"><i data-lucide="brain-circuit"></i><span>Daily Souls-dle</span></button>
-    <button class="it" data-view="roul"><i data-lucide="dices"></i><span>Challenge Roulette</span></button>
-    <button class="it" data-view="soapstone"><i data-lucide="message-square-quote"></i><span>Soapstone Generator</span></button>
-    <button class="it" data-view="tierlist"><i data-lucide="bar-chart-3"></i><span>Boss Tier List Maker</span></button>
-    <div class="nav-sec">The Armory &amp; Trials</div>
-    <button class="it" data-view="build"><i data-lucide="swords"></i><span>Smart Build Planner</span></button>
-    <button class="it" data-view="speedrun"><i data-lucide="timer"></i><span>Speedrunner Splits</span></button>
-    <button class="it" data-view="death"><i data-lucide="skull"></i><span>Boss Death Counter</span></button>
-    <button class="it" data-view="plat"><i data-lucide="trophy"></i><span>Platinum Checklist</span></button>
-    <button class="it" data-view="ngplus"><i data-lucide="repeat"></i><span>NG+ Readiness Guide</span></button>
-    <div class="nav-sec">The Grand Archive</div>
-    <button class="it" data-view="wiki_weapon"><i data-lucide="scroll"></i><span>Armaments &amp; Lore</span></button>
-    <button class="it" data-view="wiki_boss"><i data-lucide="crown"></i><span>Boss Directory</span></button>
-    <button class="it" data-view="quest"><i data-lucide="git-branch"></i><span>Fail-Safe Quests</span></button>
-    <button class="it" data-view="nexus"><i data-lucide="network"></i><span>Lore Nexus Web</span></button>
-    <button class="it" data-view="chronicles"><i data-lucide="book-open"></i><span>World Chronicles</span></button>
-    <button class="it" data-view="maps"><i data-lucide="map"></i><span>Interactive Cartography</span></button>
-    <button class="it" data-view="journal"><i data-lucide="feather"></i><span>Scrawled Journal</span></button>
+    <div class="nav-sec" data-i18n="sec_sanctuary">Sanctuary</div>
+    <button class="it on" data-view="home"><i data-lucide="compass"></i><span data-i18n="nav_home">Sanctuary Portal</span></button>
+    <button class="it" data-view="dash"><i data-lucide="layout-dashboard"></i><span data-i18n="nav_dash">Dashboard &amp; Vault</span></button>
+    <button class="it" data-view="dle"><i data-lucide="brain-circuit"></i><span data-i18n="nav_dle">Daily Souls-dle</span></button>
+    <button class="it" data-view="roul"><i data-lucide="dices"></i><span data-i18n="nav_roul">Challenge Roulette</span></button>
+    <div class="nav-sec" data-i18n="sec_armory">The Armory &amp; Trials</div>
+    <button class="it" data-view="build"><i data-lucide="swords"></i><span data-i18n="nav_build">Smart Build Planner</span></button>
+    <button class="it" data-view="speedrun"><i data-lucide="timer"></i><span data-i18n="nav_speedrun">Speedrunner Splits</span></button>
+    <button class="it" data-view="death"><i data-lucide="skull"></i><span data-i18n="nav_death">Boss Death Counter</span></button>
+    <button class="it" data-view="plat"><i data-lucide="trophy"></i><span data-i18n="nav_plat">Platinum &amp; NG+</span></button>
+    <div class="nav-sec" data-i18n="sec_archive">The Grand Archive</div>
+    <button class="it" data-view="wiki_weapon"><i data-lucide="scroll"></i><span data-i18n="nav_weapons">Armaments &amp; Lore</span></button>
+    <button class="it" data-view="wiki_boss"><i data-lucide="crown"></i><span data-i18n="nav_bosses">Boss Directory</span></button>
+    <button class="it" data-view="quest"><i data-lucide="git-branch"></i><span data-i18n="nav_quests">Fail-Safe Quests</span></button>
+    <button class="it" data-view="chronicles"><i data-lucide="book-open"></i><span data-i18n="nav_chronicles">World Chronicles</span></button>
+    <button class="it" data-view="maps"><i data-lucide="map"></i><span data-i18n="nav_maps">Cartography</span></button>
+    <button class="it" data-view="journal"><i data-lucide="feather"></i><span data-i18n="nav_journal">Scrawled Journal</span></button>
   </nav>
 
   <!-- User Crest Section -->
-  <div class="user-crest-bar" id="btn-open-profile" title="Edit Tarnished Crest">
+  <div class="user-crest-bar" id="btn-open-profile" title="Edit Player Crest">
     <img id="side-avatar-img" class="avatar-img" alt="Player Avatar" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=120&auto=format&fit=crop&q=80'">
     <div class="user-meta">
       <div class="user-name" id="side-user-name">Unnamed Traveler</div>
@@ -763,6 +749,14 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   </div>
 
   <div class="dock">
+    <select id="lang-select" class="lang-sel" aria-label="Language">
+      <option value="en">EN</option>
+      <option value="fa">فارسی</option>
+      <option value="ja">日本語</option>
+      <option value="es">ES</option>
+      <option value="fr">FR</option>
+      <option value="de">DE</option>
+    </select>
     <button class="ib" id="btn-theme" title="Switch Theme"><i data-lucide="moon"></i></button>
     <button class="ib" id="btn-search" title="Search (Ctrl+K)"><i data-lucide="search"></i></button>
     <button class="ib" id="btn-col" title="Collapse Sidebar"><i data-lucide="chevron-left"></i></button>
@@ -774,15 +768,15 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 <main id="main">
   <!-- 0. HOME SANCTUARY VIEW -->
   <div id="v-home" class="view-container active">
-    <h1>The Ashen Archive</h1>
-    <div class="sec-intro">A timeless refuge for those who fell in battle, rose from ashes, and refused to abandon the fire.</div>
+    <h1 data-i18n="home_h1">The Ashen Archive</h1>
+    <div class="sec-intro" data-i18n="home_intro">A timeless refuge for those who fell in battle, rose from ashes, and refused to abandon the fire.</div>
     
     <div class="card" style="line-height:1.75">
-      <h2 style="font-size:1.3rem;margin-bottom:8px">Manifesto of the Archive</h2>
-      <p style="color:var(--text);margin-bottom:12px">
+      <h2 style="font-size:1.3rem;margin-bottom:8px" data-i18n="home_manifesto_t">Manifesto of the Archive</h2>
+      <p style="color:var(--text);margin-bottom:12px" data-i18n="home_manifesto_p1">
         The Ashen Archive stands as an uncompromising, standalone sanctuary across 34 dark fantasy &amp; Soulslike realms. From the plagued streets of Krat and Yharnam to the ancient mythology of Mount Huaguo, the frozen ruins of Cvstodia, and the blood-soaked Three Kingdoms — this codex unifies your trials.
       </p>
-      <p style="color:var(--mute);font-size:.9rem">
+      <p style="color:var(--mute);font-size:.9rem" data-i18n="home_manifesto_p2">
         Zero logins required. Complete local autonomy. Every death, quest checkpoint, speedrun PB, and bespoke weapon scaling is etched directly into your browser's private storage, portable via standard Base64 vault codes.
       </p>
     </div>
@@ -791,64 +785,50 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
       <div class="tile" onclick="App.navigate('build')">
         <i data-lucide="swords" style="color:var(--accent);width:28px;height:28px"></i>
         <div>
-          <b>Smart Build &amp; AR Planner</b>
-          <p style="font-size:.78rem;color:var(--mute)">Soft/Hard caps, Equip Load Roll tiers, Co-op/PvP summon ranges, and saved loadouts.</p>
+          <b data-i18n="nav_build">Smart Build Planner</b>
+          <p style="font-size:.78rem;color:var(--mute)">Auto-Optimize stats, Soft/Hard caps, Equip Load Roll tiers, Co-op/PvP ranges &amp; shareable links.</p>
         </div>
       </div>
       <div class="tile" onclick="App.navigate('speedrun')">
         <i data-lucide="timer" style="color:var(--accent);width:28px;height:28px"></i>
         <div>
-          <b>Speedrunner Split Timer</b>
+          <b data-i18n="nav_speedrun">Speedrunner Splits</b>
           <p style="font-size:.78rem;color:var(--mute)">Track segment splits, compare against Personal Bests (PB), and time your runs.</p>
         </div>
       </div>
-      <div class="tile" onclick="App.navigate('nexus')">
-        <i data-lucide="network" style="color:var(--accent);width:28px;height:28px"></i>
+      <div class="tile" onclick="App.navigate('wiki_boss')">
+        <i data-lucide="crown" style="color:var(--accent);width:28px;height:28px"></i>
         <div>
-          <b>Lore Nexus Web</b>
-          <p style="font-size:.78rem;color:var(--mute)">Interactive relationship web connecting deities, demigods, factions, and tragedies.</p>
+          <b data-i18n="nav_bosses">Boss Directory</b>
+          <p style="font-size:.78rem;color:var(--mute)">Elemental weaknesses, resistances, encounter locations, and tactical notes.</p>
         </div>
       </div>
-      <div class="tile" onclick="App.navigate('soapstone')">
-        <i data-lucide="message-square-quote" style="color:var(--accent);width:28px;height:28px"></i>
+      <div class="tile" onclick="App.navigate('quest')">
+        <i data-lucide="git-branch" style="color:var(--accent);width:28px;height:28px"></i>
         <div>
-          <b>Soapstone Message Forge</b>
-          <p style="font-size:.78rem;color:var(--mute)">Craft iconic floor messages ("Try finger, but hole") and export shareable cards.</p>
-        </div>
-      </div>
-      <div class="tile" onclick="App.navigate('tierlist')">
-        <i data-lucide="bar-chart-3" style="color:var(--accent);width:28px;height:28px"></i>
-        <div>
-          <b>Boss Tier List Maker</b>
-          <p style="font-size:.78rem;color:var(--mute)">Rank bosses from S-Tier masterpieces to F-Tier nightmares and export PNG charts.</p>
-        </div>
-      </div>
-      <div class="tile" onclick="App.navigate('ngplus')">
-        <i data-lucide="repeat" style="color:var(--accent);width:28px;height:28px"></i>
-        <div>
-          <b>NG+ Readiness Guide</b>
-          <p style="font-size:.78rem;color:var(--mute)">Crucial items, bell bearings, and slabs to secure before advancing to Journey 2.</p>
+          <b data-i18n="nav_quests">Fail-Safe Quests</b>
+          <p style="font-size:.78rem;color:var(--mute)">Guard against points of no return and broken NPC story arcs.</p>
         </div>
       </div>
     </div>
 
     <div class="card" style="margin-top:20px;text-align:center">
-      <p style="font-family:Cinzel,serif;font-size:1.1rem;color:var(--gold)" id="home-greeting-title">
-        Greetings, Good Hunter.
+      <p style="font-family:var(--font-head);font-size:1.1rem;color:var(--gold)" id="home-greeting-title">
+        Stand fast, Tarnished.
       </p>
       <p style="color:var(--mute);font-size:.85rem;margin-top:4px">
-        Current Sanctuary Realm: <b id="home-active-realm" style="color:var(--accent)">Elden Ring</b>
+        <span data-i18n="active_realm">Current Sanctuary Realm</span>: <b id="home-active-realm" style="color:var(--accent)">Elden Ring</b>
       </p>
       <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button class="btn pri" onclick="App.navigate('dash')"><i data-lucide="layout-dashboard"></i>Open Dashboard</button>
-        <button class="btn" onclick="App.openProfileModal()"><i data-lucide="user"></i>Configure Player Crest</button>
+        <button class="btn pri" onclick="App.navigate('dash')"><i data-lucide="layout-dashboard"></i><span data-i18n="nav_dash">Dashboard &amp; Vault</span></button>
+        <button class="btn" onclick="App.openProfileModal()"><i data-lucide="user"></i><span data-i18n="btn_crest">Player Crest</span></button>
       </div>
     </div>
   </div>
 
   <!-- 1. DASHBOARD VIEW -->
   <div id="v-dash" class="view-container">
-    <h1>Chronicle Dashboard</h1>
+    <h1 data-i18n="nav_dash">Chronicle Dashboard</h1>
     <div class="sec-intro">A unified ledger recording your trials, death tolls, and conquest across all realms.</div>
     <div class="card st">
       <div><b id="dash-deaths">0</b>Total Deaths</div>
@@ -857,10 +837,10 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
       <div><b id="dash-trophies">0</b>Trophies Unlocked</div>
     </div>
     <div class="grid2" style="margin-top:16px">
-      <div class="tile" onclick="App.navigate('build')"><i data-lucide="swords" style="color:var(--accent)"></i><div><b>Smart Build Planner</b><p style="font-size:.78rem;color:var(--mute)">Caps, Equip Load, Summon Range &amp; AR</p></div></div>
+      <div class="tile" onclick="App.navigate('build')"><i data-lucide="swords" style="color:var(--accent)"></i><div><b>Smart Build Planner</b><p style="font-size:.78rem;color:var(--mute)">Auto-Optimize, Caps, Equip Load &amp; AR</p></div></div>
       <div class="tile" onclick="App.navigate('speedrun')"><i data-lucide="timer" style="color:var(--accent)"></i><div><b>Speedrunner Splits</b><p style="font-size:.78rem;color:var(--mute)">Live segment timer &amp; PB tracker</p></div></div>
       <div class="tile" onclick="App.navigate('death')"><i data-lucide="skull" style="color:var(--accent)"></i><div><b>Boss Death Counter</b><p style="font-size:.78rem;color:var(--mute)">Keep tally &amp; log victory notes</p></div></div>
-      <div class="tile" onclick="App.navigate('ngplus')"><i data-lucide="repeat" style="color:var(--accent)"></i><div><b>NG+ Readiness</b><p style="font-size:.78rem;color:var(--mute)">Pre-Journey 2 checklist</p></div></div>
+      <div class="tile" onclick="App.navigate('plat')"><i data-lucide="trophy" style="color:var(--accent)"></i><div><b>Platinum &amp; NG+ Guide</b><p style="font-size:.78rem;color:var(--mute)">Trophies &amp; Journey 2 checklist</p></div></div>
     </div>
     <div class="card">
       <h3>Data Portability &amp; Vault</h3>
@@ -874,7 +854,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
   <!-- 2. SOULS-DLE VIEW -->
   <div id="v-dle" class="view-container">
-    <h1>Daily Souls-dle</h1>
+    <h1 data-i18n="nav_dle">Daily Souls-dle</h1>
     <div class="sec-intro">Test your memory of armaments across worlds. One secret blade is chosen every sunrise.</div>
     <div class="card">
       <p style="color:var(--mute);margin-bottom:12px">Clues include Game, Weapon Type, Scaling Tier (▲ higher, ▼ lower) and Weight.</p>
@@ -883,7 +863,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
         <button class="btn pri" id="dle-submit-btn">Submit Guess</button>
       </div>
       <div class="dle-grid" id="dle-guesses-box"></div>
-      <p id="dle-result-msg" style="text-align:center;font-family:Cinzel,serif;color:var(--gold);margin-top:14px;font-size:1.1rem"></p>
+      <p id="dle-result-msg" style="text-align:center;font-family:var(--font-head);color:var(--gold);margin-top:14px;font-size:1.1rem"></p>
       <div class="st" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
         <div><b id="dle-stat-played">0</b>Played</div>
         <div><b id="dle-stat-wins">0</b>Wins</div>
@@ -895,7 +875,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
   <!-- 3. ROULETTE VIEW -->
   <div id="v-roul" class="view-container">
-    <h1>Challenge Roulette</h1>
+    <h1 data-i18n="nav_roul">Challenge Roulette</h1>
     <div class="sec-intro">Cast your dice into the fire and let fate dictate your weapon, shell, and sacred restrictions.</div>
     <div class="card">
       <p style="color:var(--mute);margin-bottom:14px">Randomize run restrictions for your next playthrough.</p>
@@ -917,14 +897,17 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
   <!-- 4. SMART BUILD PLANNER VIEW -->
   <div id="v-build" class="view-container">
-    <h1>Smart Build &amp; Shell Planner</h1>
-    <div class="sec-intro">Calibrate attributes with Soft/Hard cap indicators, monitor Equip Load rolls, check PvP/Co-op ranges, and save loadouts.</div>
+    <h1 data-i18n="nav_build">Smart Build &amp; Shell Planner</h1>
+    <div class="sec-intro">Auto-Optimize stats for your chosen weapon, check Soft/Hard caps, Equip Load rolls, and share build URLs.</div>
     
-    <!-- Saved Builds Manager -->
+    <!-- Saved Builds & Share -->
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3>Saved Loadouts</h3>
-        <span style="font-size:.78rem;color:var(--mute)" id="saved-builds-count">0 saved</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <h3>Saved Loadouts &amp; Sharing</h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="btn-auto-optimize" style="font-size:.76rem"><i data-lucide="sparkles"></i>Auto-Optimize (Lvl 125)</button>
+          <button class="btn" id="btn-share-build" style="font-size:.76rem"><i data-lucide="share-2"></i>Copy Build URL</button>
+        </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <input type="text" id="build-save-name" placeholder="Loadout name (e.g. Bleed Dex PvP 150)..." style="flex:2;min-width:180px">
@@ -950,7 +933,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
         </div>
         <div>
           <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Rune / Soul Level</label>
-          <div id="build-lvl" style="font:700 1.25rem Cinzel,serif;color:var(--gold);padding-top:8px">Level 1</div>
+          <div id="build-lvl" style="font:700 1.25rem var(--font-head);color:var(--gold);padding-top:8px">Level 1</div>
         </div>
       </div>
       <div id="build-sliders" style="margin-top:14px"></div>
@@ -996,8 +979,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
   <!-- 5. DEATH COUNTER & VICTORY LOG VIEW -->
   <div id="v-death" class="view-container">
-    <h1>Boss Death Counter &amp; Victory Log</h1>
-    <div class="sec-intro">The ledger of mortality. Track your attempts, check elemental weaknesses, and etch your victory record.</div>
+    <h1 data-i18n="nav_death">Boss Death Counter &amp; Victory Log</h1>
+    <div class="sec-intro">The ledger of mortality. Track attempts, view elemental weaknesses, and log your victory.</div>
     <p id="death-game-tag" style="color:var(--mute);margin-top:2px"></p>
     <div class="card">
       <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Target Boss / Torment</label>
@@ -1025,10 +1008,10 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     </div>
   </div>
 
-  <!-- 6. PLATINUM CHECKLIST VIEW -->
+  <!-- 6. PLATINUM & NG+ CHECKLIST VIEW -->
   <div id="v-plat" class="view-container">
-    <h1>Platinum &amp; Milestones</h1>
-    <div class="sec-intro">The complete catalog of supreme accomplishments and endings across all dark realms.</div>
+    <h1 data-i18n="nav_plat">Platinum &amp; NG+ Readiness</h1>
+    <div class="sec-intro">Track supreme milestones and ensure no finite upgrade slabs or key items are missed before Journey 2.</div>
     <p id="plat-game-tag" style="color:var(--mute);margin-top:2px"></p>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -1037,14 +1020,18 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
       </div>
       <div id="plat-trophy-list"></div>
     </div>
+    <div class="card">
+      <h3 id="ng-progress-title" style="margin-bottom:10px">NG+ Readiness: 0%</h3>
+      <div id="ng-checklist-box"></div>
+    </div>
   </div>
 
   <!-- 7. WIKI & IN-GAME LORE VIEW -->
   <div id="v-wiki" class="view-container">
     <h1 id="wiki-title">Armaments &amp; Inscriptions</h1>
-    <div class="sec-intro">Examine the imagery, weight, martial scaling, and authentic in-game inscriptions carved onto each relic.</div>
+    <div class="sec-intro">Examine imagery, weight, martial scaling, and authentic in-game inscriptions carved onto each relic.</div>
     <p id="wiki-game-tag" style="color:var(--mute);margin-top:2px"></p>
-    <input type="text" id="wiki-search-input" placeholder="Search armaments and relics..." style="margin-top:12px">
+    <input type="text" id="wiki-search-input" placeholder="Search armaments, bosses, and relics..." style="margin-top:12px">
     <div class="chips" id="wiki-filter-chips"></div>
     <div id="wiki-items-list" style="display:grid;gap:8px;margin-top:12px"></div>
     <div class="card" id="wiki-detail-card" style="display:none;margin-top:16px"></div>
@@ -1053,7 +1040,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   <!-- 8. FAIL-SAFE QUESTLINES VIEW -->
   <div id="v-quest" class="view-container">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h1>Fail-Safe Questline Tracker</h1>
+      <h1 data-i18n="nav_quests">Fail-Safe Questline Tracker</h1>
       <button class="btn" id="btn-toggle-quest-scope" style="font-size:.78rem">Showing: Active Game</button>
     </div>
     <div class="sec-intro">NPC threads are fragile. Avoid tragic locking points and severed story arcs.</div>
@@ -1063,17 +1050,17 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   <!-- 9. WORLD CHRONICLES VIEW -->
   <div id="v-chronicles" class="view-container">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h1>World Chronicles</h1>
+      <h1 data-i18n="nav_chronicles">World Chronicles</h1>
       <button class="btn" id="btn-toggle-chronicle-scope" style="font-size:.78rem">Showing: Active Game</button>
     </div>
     <div class="sec-intro">The cosmological rise, tragic fall, and divine dilemmas of each realm.</div>
     <div id="chronicles-container" style="display:grid;gap:16px;margin-top:16px"></div>
   </div>
 
-  <!-- 10. INTERACTIVE CARTOGRAPHY VIEW -->
+  <!-- 10. CARTOGRAPHY VIEW -->
   <div id="v-maps" class="view-container">
-    <h1>Interactive Cartography</h1>
-    <div class="sec-intro">Navigational charts spanning the treacherous lands, bonfires, shortcuts, and sacred sites.</div>
+    <h1 data-i18n="nav_maps">Interactive Cartography</h1>
+    <div class="sec-intro">Direct gateways to community-charted world atlases, bonfires, shortcuts, and hidden catacombs.</div>
     <div class="card">
       <div class="grid2" style="margin-bottom:14px">
         <div>
@@ -1081,19 +1068,19 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
           <select id="map-realm-select" style="margin-top:4px"></select>
         </div>
         <div style="display:flex;align-items:flex-end">
-          <a id="map-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn pri" style="width:100%;text-decoration:none"><i data-lucide="external-link"></i>Open Fullscreen in New Window</a>
+          <a id="map-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn pri" style="width:100%;text-decoration:none"><i data-lucide="external-link"></i>Open Fullscreen Map</a>
         </div>
       </div>
-      <div style="position:relative;width:100%;height:640px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0a080d">
+      <div style="position:relative;width:100%;height:540px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0a080d">
         <iframe id="map-frame" src="" style="width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
       </div>
-      <p style="font-size:.75rem;color:var(--mute);margin-top:8px;text-align:center">Powered by community cartography engines &amp; interactive explorer repositories.</p>
+      <p style="font-size:.75rem;color:var(--mute);margin-top:8px;text-align:center">If a community map blocks embedding in your browser, use the "Open Fullscreen Map" button above.</p>
     </div>
   </div>
 
-  <!-- 11. SCRAWLED JOURNAL & FLOOR MESSAGES VIEW -->
+  <!-- 11. SCRAWLED JOURNAL VIEW -->
   <div id="v-journal" class="view-container">
-    <h1>Scrawled Journal &amp; Floor Inscriptions</h1>
+    <h1 data-i18n="nav_journal">Scrawled Journal &amp; Floor Inscriptions</h1>
     <div class="sec-intro">Leave your mark upon the world. Record elusive illusory walls, boss counter-strategies, and locked gates.</div>
     
     <div class="card">
@@ -1128,23 +1115,21 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
       <h3>Active Messages &amp; Runes</h3>
-      <div style="display:flex;gap:8px">
-        <select id="journal-filter" style="width:auto;padding:6px 12px;font-size:.8rem">
-          <option value="All">All Categories</option>
-          <option value="Tactics">Boss Tactics</option>
-          <option value="Illusory Wall">Illusory Wall</option>
-          <option value="Locked Gate">Locked Gate</option>
-          <option value="Secret Treasure">Hidden Treasure</option>
-          <option value="Lore Observation">Lore Musings</option>
-        </select>
-      </div>
+      <select id="journal-filter" style="width:auto;padding:6px 12px;font-size:.8rem">
+        <option value="All">All Categories</option>
+        <option value="Tactics">Boss Tactics</option>
+        <option value="Illusory Wall">Illusory Wall</option>
+        <option value="Locked Gate">Locked Gate</option>
+        <option value="Secret Treasure">Hidden Treasure</option>
+        <option value="Lore Observation">Lore Musings</option>
+      </select>
     </div>
     <div id="journal-list-box" style="display:grid;gap:12px;margin-top:12px"></div>
   </div>
 
   <!-- 12. SPEEDRUNNER SPLIT TIMER VIEW -->
   <div id="v-speedrun" class="view-container">
-    <h1>Speedrunner Split Timer</h1>
+    <h1 data-i18n="nav_speedrun">Speedrunner Split Timer</h1>
     <div class="sec-intro">Precision chronometer for Any% and All Remembrances runs. Compare live segments against your Personal Best.</div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1163,108 +1148,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
         </div>
         <div id="sr-splits-list"></div>
       </div>
-    </div>
-  </div>
-
-  <!-- 13. LORE NEXUS WEB VIEW -->
-  <div id="v-nexus" class="view-container">
-    <h1>Lore Nexus Web</h1>
-    <div class="sec-intro">Trace the tangled threads of divinity, betrayal, bloodlines, and cosmic curses. Click any node to inspect connections.</div>
-    <div class="card">
-      <div class="nexus-canvas-wrap" id="nexus-web-box">
-        <svg id="nexus-lines" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg>
-      </div>
-      <div id="nexus-detail-panel" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
-        <h3 id="nexus-node-title">Select a Figure or Faction</h3>
-        <p id="nexus-node-desc" style="color:var(--mute);margin-top:6px;line-height:1.6">Click any illuminated node in the web above to reveal their role, allegiances, and hidden lore ties.</p>
-        <div id="nexus-node-links" style="margin-top:10px"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 14. SOAPSTONE MESSAGE GENERATOR VIEW -->
-  <div id="v-soapstone" class="view-container">
-    <h1>Tarnished / Hunter Soapstone Forge</h1>
-    <div class="sec-intro">Inscribe cryptic warnings, praise the sun, or leave classic community memes across the astral plane.</div>
-    <div class="card">
-      <div class="grid2">
-        <div>
-          <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Template</label>
-          <select id="soap-template" style="margin-top:4px">
-            <option value="{0} ahead">{0} ahead</option>
-            <option value="Try {0}, but hole">Try {0}, but hole</option>
-            <option value="Don't give up, {0}!">Don't give up, {0}!</option>
-            <option value="Praise the {0}!">Praise the {0}!</option>
-            <option value="Could this be a {0}?">Could this be a {0}?</option>
-            <option value="Behold, {0}!">Behold, {0}!</option>
-            <option value="No {0} ahead, therefore try {1}">No {0} ahead, therefore try {1}</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Primary Word</label>
-          <select id="soap-word1" style="margin-top:4px">
-            <option value="finger">finger</option>
-            <option value="skeleton">skeleton</option>
-            <option value="dog">dog</option>
-            <option value="sun">sun</option>
-            <option value="illusory wall">illusory wall</option>
-            <option value="chest">chest</option>
-            <option value="tears">tears</option>
-            <option value="rolling">rolling</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:10px">
-        <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Secondary Word (for dual templates)</label>
-        <select id="soap-word2" style="margin-top:4px">
-          <option value="jumping">jumping</option>
-          <option value="rolling">rolling</option>
-          <option value="grace">grace</option>
-          <option value="despair">despair</option>
-          <option value="victory">victory</option>
-        </select>
-      </div>
-
-      <div class="soapstone-preview">
-        <i data-lucide="flame" style="width:36px;height:36px;color:var(--accent)"></i>
-        <div style="flex:1">
-          <div id="soap-live-text" style="font:700 1.25rem Cinzel,serif;color:var(--gold)">finger ahead</div>
-          <div style="font-size:.78rem;color:var(--mute);margin-top:4px">Appraisals: <b id="soap-appraisals" style="color:var(--gold)">999</b></div>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" id="btn-appraise-soap"><i data-lucide="thumbs-up"></i>Appraise (+1)</button>
-        <button class="btn pri" id="btn-export-soap"><i data-lucide="image"></i>Export Message PNG</button>
-      </div>
-    </div>
-    <canvas id="soap-canvas" hidden></canvas>
-  </div>
-
-  <!-- 15. BOSS TIER LIST MAKER VIEW -->
-  <div id="v-tierlist" class="view-container">
-    <h1>Boss Tier List Maker</h1>
-    <div class="sec-intro">Judge the legends. Click or drag bosses between S, A, B, C, and F tiers, then export your ranking card.</div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <span style="font-size:.82rem;color:var(--mute)">Tip: Click a boss chip to cycle tiers, or drag &amp; drop across rows.</span>
-        <button class="btn pri" id="btn-export-tierlist"><i data-lucide="download"></i>Export Tier Card</button>
-      </div>
-      <div id="tier-board"></div>
-      <h4 style="margin:14px 0 8px;color:var(--mute)">Unranked Bosses Pool</h4>
-      <div class="tier-items" id="tier-pool" style="border:1px dashed var(--line);border-radius:8px;min-height:54px"></div>
-    </div>
-    <canvas id="tier-canvas" hidden></canvas>
-  </div>
-
-  <!-- 16. NG+ READINESS GUIDE VIEW -->
-  <div id="v-ngplus" class="view-container">
-    <h1>NG+ (Journey 2) Readiness Guide</h1>
-    <div class="sec-intro">Before linking the flame or mending the ring, ensure no finite upgrade materials or key items are left behind.</div>
-    <p id="ng-game-tag" style="color:var(--mute);margin-top:2px"></p>
-    <div class="card">
-      <h3 id="ng-progress-title" style="margin-bottom:10px">Readiness: 0%</h3>
-      <div id="ng-checklist-box"></div>
     </div>
   </div>
 </main>
@@ -1298,26 +1181,16 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
       </div>
       <div>
         <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Dynamic Realm Title (Contextual)</label>
-        <div id="prof-realm-title" style="font-family:Cinzel,serif;color:var(--gold);font-weight:700;padding:6px 0"></div>
+        <div id="prof-realm-title" style="font-family:var(--font-head);color:var(--gold);font-weight:700;padding:6px 0"></div>
       </div>
       <div class="grid2">
         <div>
           <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Favorite Blade / Armament</label>
-          <input type="text" id="prof-input-blade" placeholder="e.g. Moonlight Greatsword / Golden Staff">
+          <input type="text" id="prof-input-blade" placeholder="e.g. Moonlight Greatsword">
         </div>
         <div>
           <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Greatest Nemesis (Boss)</label>
-          <input type="text" id="prof-input-nemesis" placeholder="e.g. Nameless Puppet / Malenia">
-        </div>
-      </div>
-      <div class="grid2">
-        <div>
-          <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Home Realm / Beloved Map</label>
-          <input type="text" id="prof-input-map" placeholder="e.g. Hotel Krat / Mount Huaguo">
-        </div>
-        <div>
-          <label style="font-size:.78rem;color:var(--mute);text-transform:uppercase">Cursed Soil (Most Hated Area)</label>
-          <input type="text" id="prof-input-hated" placeholder="e.g. Malum District / Blighttown">
+          <input type="text" id="prof-input-nemesis" placeholder="e.g. Malenia / Nameless Puppet">
         </div>
       </div>
     </div>
@@ -1336,9 +1209,148 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   </div>
 </div>
 
+<!-- Andre of Astora 2.5D Pixel Easter Egg -->
+<div id="andre-egg" role="button" tabindex="0" aria-label="Andre of Astora — Go to Armaments & Lore">
+  <span id="andre-tip">Prithee, be careful.</span>
+  <button id="andre-close" type="button" title="Hide Andre" aria-label="Hide Andre">&times;</button>
+  <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+    <!-- 2.5D Ground Shadow -->
+    <rect x="6" y="32" width="24" height="3" fill="rgba(0,0,0,0.5)"/>
+    <rect x="9" y="31" width="18" height="1" fill="rgba(0,0,0,0.35)"/>
+    <!-- Warm Forge Glow Aura on Impact -->
+    <ellipse id="andre-forge-glow" cx="19" cy="25" rx="11" ry="6" fill="rgba(249,115,22,0.45)"/>
+
+    <!-- Legs & Trousers -->
+    <rect x="10" y="23" width="10" height="8" fill="#2c2d19"/>
+    <rect x="11" y="22" width="8" height="2" fill="#3a3b22"/>
+    <rect x="10" y="30" width="4" height="2" fill="#1a120d"/>
+
+    <!-- Torso & Head Group (leans slightly on strike) -->
+    <g id="andre-torso-group">
+      <!-- Brown Leather Apron with 2.5D shading -->
+      <rect x="12" y="13" width="9" height="10" fill="#3d261a"/>
+      <rect x="13" y="14" width="6" height="7" fill="#523524"/>
+      <rect x="12" y="13" width="1" height="10" fill="#291810"/>
+      <!-- Left Arm holding tongs/blade -->
+      <rect x="8" y="12" width="4" height="7" fill="#b37a54"/>
+      <rect x="9" y="12" width="3" height="3" fill="#cf956c"/>
+      <rect x="9" y="18" width="3" height="4" fill="#1c2229"/>
+      <rect x="10" y="18" width="1" height="3" fill="#334155"/>
+      <!-- Face -->
+      <rect x="13" y="8" width="7" height="5" fill="#b37a54"/>
+      <rect x="14" y="10" width="1" height="1" fill="#261812"/>
+      <rect x="18" y="10" width="1" height="1" fill="#261812"/>
+      <!-- Wild Gray Hair & Full Beard (2.5D layered) -->
+      <rect x="11" y="4" width="11" height="4" fill="#9ea3a8"/>
+      <rect x="13" y="3" width="7" height="1" fill="#d1d5db"/>
+      <rect x="10" y="6" width="3" height="4" fill="#7c8287"/>
+      <rect x="20" y="6" width="3" height="4" fill="#7c8287"/>
+      <rect x="11" y="11" width="11" height="3" fill="#b8bdc2"/>
+      <rect x="12" y="13" width="9" height="2" fill="#93999e"/>
+      <rect x="14" y="15" width="5" height="2" fill="#7c8287"/>
+    </g>
+
+    <!-- Articulated Right Shoulder + Arm + Glove + Hammer -->
+    <g id="andre-arm-group">
+      <!-- Shoulder & Bicep -->
+      <rect x="20" y="11" width="4" height="5" fill="#c99068"/>
+      <rect x="21" y="15" width="3" height="4" fill="#a86f4b"/>
+      <!-- Dark Leather Glove gripping handle -->
+      <rect x="21" y="18" width="3" height="4" fill="#1c2229"/>
+      <rect x="22" y="18" width="1" height="3" fill="#334155"/>
+      <!-- Hammer Handle & Heavy Iron Head -->
+      <rect x="14" y="19" width="12" height="2" fill="#6b4f3a"/>
+      <rect x="14" y="19" width="12" height="1" fill="#85634a"/>
+      <rect x="11" y="17" width="4" height="5" fill="#1f2328"/>
+      <rect x="11" y="17" width="4" height="1" fill="#64748b"/>
+      <rect x="11" y="21" width="4" height="1" fill="#0f1113"/>
+    </g>
+
+    <!-- 2.5D Isometric Anvil + Glowing Blade (micro-shakes on impact) -->
+    <g id="andre-anvil-group">
+      <!-- Anvil 3-face shading (top highlight, front dark, side bevel) -->
+      <rect x="11" y="25" width="14" height="2" fill="#3b414a"/>
+      <rect x="10" y="26" width="15" height="1" fill="#22262c"/>
+      <rect x="13" y="27" width="10" height="3" fill="#15171a"/>
+      <rect x="12" y="30" width="12" height="2" fill="#0d0e11"/>
+      <rect x="22" y="27" width="2" height="3" fill="#272b33"/>
+      <!-- Forged Sword Blade -->
+      <rect x="9" y="24" width="17" height="1" fill="#cbd5e1"/>
+      <rect x="14" y="23" width="5" height="1" fill="#f97316"/>
+      <rect x="15" y="23" width="3" height="1" fill="#fde047"/>
+    </g>
+
+    <!-- Forging Sparks -->
+    <rect class="andre-spark" x="16" y="22" width="1" height="1" fill="#fde047" style="--dx:5px;--dy:-6px"/>
+    <rect class="andre-spark s2" x="15" y="22" width="1" height="1" fill="#f97316" style="--dx:-5px;--dy:-5px"/>
+    <rect class="andre-spark" x="18" y="23" width="1" height="1" fill="#fb923c" style="--dx:6px;--dy:-3px"/>
+    <rect class="andre-spark s2" x="13" y="23" width="1" height="1" fill="#fef08a" style="--dx:-4px;--dy:-6px"/>
+  </svg>
+</div>
+
 <script>
 /* ==========================================================================
-   1. REPOSITORY & DATA MODULE (ALL 34 UNIVERSES WITH IMAGES, WEAKNESSES & LORE)
+   0. MULTILINGUAL I18N DICTIONARY (6 LANGUAGES: EN, FA [RTL], JA, ES, FR, DE)
+   ========================================================================== */
+const I18N = {
+  en: {
+    dir: 'ltr', brand_sub: 'Sanctuary of the Fallen', sec_sanctuary: 'Sanctuary', sec_armory: 'The Armory & Trials', sec_archive: 'The Grand Archive',
+    nav_home: 'Sanctuary Portal', nav_dash: 'Dashboard & Vault', nav_dle: 'Daily Souls-dle', nav_roul: 'Challenge Roulette',
+    nav_build: 'Smart Build Planner', nav_speedrun: 'Speedrunner Splits', nav_death: 'Boss Death Counter', nav_plat: 'Platinum & NG+',
+    nav_weapons: 'Armaments & Lore', nav_bosses: 'Boss Directory', nav_quests: 'Fail-Safe Quests', nav_chronicles: 'World Chronicles',
+    nav_maps: 'Cartography', nav_journal: 'Scrawled Journal', home_h1: 'The Ashen Archive',
+    home_intro: 'A timeless refuge for those who fell in battle, rose from ashes, and refused to abandon the fire.',
+    home_manifesto_t: 'Manifesto of the Archive', active_realm: 'Current Sanctuary Realm', btn_crest: 'Player Crest'
+  },
+  fa: {
+    dir: 'rtl', brand_sub: 'پناهگاه خاکسترشدگان', sec_sanctuary: 'پناهگاه', sec_armory: 'زرادخانه و آزمون‌ها', sec_archive: 'آرشیو بزرگ',
+    nav_home: 'پورتال خانه', nav_dash: 'داشبورد و گاوصندوق', nav_dle: 'سولز-دل روزانه', nav_roul: 'رولت چالش',
+    nav_build: 'بیلد پلنر هوشمند', nav_speedrun: 'تایمر اسپیدران', nav_death: 'شمارنده مرگ باس‌ها', nav_plat: 'پلاتینیوم و NG+',
+    nav_weapons: 'سلاح‌ها و لور', nav_bosses: 'آرشیو باس‌ها', nav_quests: 'کوئست‌های حساس', nav_chronicles: 'وقایع‌نگاری دنیاها',
+    nav_maps: 'نقشه‌های تعاملی', nav_journal: 'ژورنال یادداشت‌ها', home_h1: 'آرشیو خاکستر',
+    home_intro: 'پناهگاهی جاودان برای آنانی که در نبرد افتادند، از خاکستر برخاستند و شعله را رها نکردند.',
+    home_manifesto_t: 'مانیفست آرشیو', active_realm: 'دنیای فعال کنونی', btn_crest: 'نشان بازیکن'
+  },
+  ja: {
+    dir: 'ltr', brand_sub: '倒れし者の聖域', sec_sanctuary: '聖域', sec_armory: '武具庫と試練', sec_archive: '大書庫',
+    nav_home: '聖域ポータル', nav_dash: 'ダッシュボード', nav_dle: 'デイリークイズ', nav_roul: '縛りルーレット',
+    nav_build: 'ビルドシミュレーター', nav_speedrun: 'RTAタイマー', nav_death: 'ボスカウンター', nav_plat: 'トロフィー & 周回',
+    nav_weapons: '武器と伝承', nav_bosses: 'ボス図鑑', nav_quests: 'イベント管理', nav_chronicles: '世界年代記',
+    nav_maps: '地図と探索', nav_journal: '冒険メモ', home_h1: '灰の書庫',
+    home_intro: '戦いに倒れ、灰より蘇り、火を捨てなかった者たちのための永遠の聖域。',
+    home_manifesto_t: '書庫の理念', active_realm: '現在の領域', btn_crest: 'プレイヤー紋章'
+  },
+  es: {
+    dir: 'ltr', brand_sub: 'Santuario de los Caídos', sec_sanctuary: 'Santuario', sec_armory: 'Armería y Pruebas', sec_archive: 'El Gran Archivo',
+    nav_home: 'Portal del Santuario', nav_dash: 'Panel y Bóveda', nav_dle: 'Souls-dle Diario', nav_roul: 'Ruleta de Retos',
+    nav_build: 'Planificador de Builds', nav_speedrun: 'Splits Speedrun', nav_death: 'Contador de Muertes', nav_plat: 'Platino y NG+',
+    nav_weapons: 'Armas y Lore', nav_bosses: 'Directorio de Jefes', nav_quests: 'Misiones Seguras', nav_chronicles: 'Crónicas del Mundo',
+    nav_maps: 'Cartografía', nav_journal: 'Diario de Notas', home_h1: 'El Archivo de Ceniza',
+    home_intro: 'Un refugio eterno para quienes cayeron en batalla, resurgieron de las cenizas y no abandonaron el fuego.',
+    home_manifesto_t: 'Manifiesto del Archivo', active_realm: 'Reino Activo Actual', btn_crest: 'Blasón del Jugador'
+  },
+  fr: {
+    dir: 'ltr', brand_sub: 'Sanctuaire des Déchus', sec_sanctuary: 'Sanctuaire', sec_armory: 'Armurerie & Épreuves', sec_archive: 'Les Grandes Archives',
+    nav_home: 'Portail du Sanctuaire', nav_dash: 'Tableau & Coffre', nav_dle: 'Souls-dle Quotidien', nav_roul: 'Roulette de Défis',
+    nav_build: 'Planificateur de Build', nav_speedrun: 'Chrono Speedrun', nav_death: 'Compteur de Morts', nav_plat: 'Platine & NG+',
+    nav_weapons: 'Armes & Lore', nav_bosses: 'Répertoire des Boss', nav_quests: 'Quêtes Sécurisées', nav_chronicles: 'Chroniques du Monde',
+    nav_maps: 'Cartographie', nav_journal: 'Journal Gravé', home_h1: 'Les Archives de Cendre',
+    home_intro: 'Un refuge intemporel pour ceux qui sont tombés au combat, renaissant des cendres sans abandonner la flamme.',
+    home_manifesto_t: 'Manifeste des Archives', active_realm: 'Royaume Actif', btn_crest: 'Blason du Joueur'
+  },
+  de: {
+    dir: 'ltr', brand_sub: 'Zuflucht der Gefallenen', sec_sanctuary: 'Zuflucht', sec_armory: 'Waffenkammer', sec_archive: 'Das Große Archiv',
+    nav_home: 'Zuflucht-Portal', nav_dash: 'Dashboard & Tresor', nav_dle: 'Tägliches Souls-dle', nav_roul: 'Challenge-Roulette',
+    nav_build: 'Build-Planer', nav_speedrun: 'Speedrun-Timer', nav_death: 'Boss-Todeszähler', nav_plat: 'Platin & NG+',
+    nav_weapons: 'Waffen & Lore', nav_bosses: 'Boss-Verzeichnis', nav_quests: 'Quest-Tracker', nav_chronicles: 'Weltchroniken',
+    nav_maps: 'Kartographie', nav_journal: 'Notizbuch', home_h1: 'Das Asche-Archiv',
+    home_intro: 'Eine zeitlose Zuflucht für jene, die im Kampf fielen, aus der Asche erhoben wurden und das Feuer nicht verließen.',
+    home_manifesto_t: 'Manifest des Archivs', active_realm: 'Aktives Reich', btn_crest: 'Spielerwappen'
+  }
+};
+
+/* ==========================================================================
+   1. REPOSITORY & DATA MODULE (34 REALMS)
    ========================================================================== */
 const DATA = {
   titles: {
@@ -2107,14 +2119,12 @@ const STORAGE = {
 };
 
 const STATE = {
-  prefs: STORAGE.get('prefs', { theme: 'bloodmoon', collapsed: false, view: 'home', game: 'er' }),
+  prefs: STORAGE.get('prefs', { theme: 'bloodmoon', collapsed: false, view: 'home', game: 'er', lang: 'en' }),
   profile: STORAGE.get('profile', {
     name: 'Ashen Traveler',
     avatar: DATA.defaultAvatars[0],
     favoriteBlade: 'Moonlight Greatsword',
-    favoriteBoss: 'Slave Knight Gael',
-    favoriteMap: 'Irithyll of the Boreal Valley',
-    hatedMap: 'Blighttown'
+    favoriteBoss: 'Slave Knight Gael'
   }),
   deaths: STORAGE.get('deaths', {}),
   bossNotes: STORAGE.get('bossNotes', {}),
@@ -2122,10 +2132,9 @@ const STATE = {
   trophies: STORAGE.get('trophies', {}),
   ngChecks: STORAGE.get('ngChecks', {}),
   journal: STORAGE.get('journal', []),
-  build: STORAGE.get('build', { classIdx: 0, stats: [10,10,10,10,10,10,10,10], weaponIdx: 0, affinity: 'Standard', upgrade: 0, armorWt: 12.5 }),
+  build: STORAGE.get('build', { classIdx: 0, stats: [15,10,11,14,13,9,9,7], weaponIdx: 0, affinity: 'Standard', upgrade: 0, armorWt: 12.5 }),
   savedBuilds: STORAGE.get('savedBuilds', []),
   speedrun: STORAGE.get('speedrun', { pbs: {} }),
-  tierlist: STORAGE.get('tierlist', { S: [], A: [], B: [], C: [], F: [] }),
   dle: STORAGE.get('dle', { day: -1, guesses: [], done: false, played: 0, wins: 0, streak: 0, best: 0, lastDay: -1 }),
 
   save(k) {
@@ -2134,57 +2143,47 @@ const STATE = {
 };
 
 /* ==========================================================================
-   3. VAULT BACKUP (Standard TextEncoder / TextDecoder)
+   3. VAULT BACKUP & AUDIO HELPER
    ========================================================================== */
 const BackupManager = {
   export() {
     const payload = {
-      prefs: STATE.prefs,
-      profile: STATE.profile,
-      deaths: STATE.deaths,
-      bossNotes: STATE.bossNotes,
-      quests: STATE.quests,
-      trophies: STATE.trophies,
-      ngChecks: STATE.ngChecks,
-      journal: STATE.journal,
-      build: STATE.build,
-      savedBuilds: STATE.savedBuilds,
-      speedrun: STATE.speedrun,
-      tierlist: STATE.tierlist,
-      dle: STATE.dle
+      prefs: STATE.prefs, profile: STATE.profile, deaths: STATE.deaths, bossNotes: STATE.bossNotes,
+      quests: STATE.quests, trophies: STATE.trophies, ngChecks: STATE.ngChecks, journal: STATE.journal,
+      build: STATE.build, savedBuilds: STATE.savedBuilds, speedrun: STATE.speedrun, dle: STATE.dle
     };
-    const json = JSON.stringify(payload);
-    const bytes = new TextEncoder().encode(json);
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
     let binary = '';
-    for (let i = 0; i < bytes.byteLength; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
+    for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
     return btoa(binary);
   },
-
   import(base64Str) {
     try {
       const binary = atob(base64Str.trim());
       const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) {
-        bytes[i] = binary.charCodeAt(i);
-      }
-      const json = new TextDecoder().decode(bytes);
-      const data = JSON.parse(json);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const data = JSON.parse(new TextDecoder().decode(bytes));
       if (data && typeof data === 'object') {
         Object.keys(data).forEach(k => {
-          if (STATE[k] !== undefined) {
-            STATE[k] = data[k];
-            STATE.save(k);
-          }
+          if (STATE[k] !== undefined) { STATE[k] = data[k]; STATE.save(k); }
         });
         return true;
       }
-    } catch (e) {
-      console.error(e);
-      return false;
-    }
+    } catch (e) { console.error(e); return false; }
     return false;
+  }
+};
+
+const CineBanner = {
+  timer: null,
+  show(text, type) {
+    const el = document.getElementById('cine-banner');
+    const txt = document.getElementById('cine-text');
+    txt.textContent = text;
+    txt.className = 'cine-strip ' + (type === 'slain' ? 'cine-slain' : 'cine-died');
+    el.classList.add('show');
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => el.classList.remove('show'), 1500);
   }
 };
 
@@ -2195,20 +2194,16 @@ const ParticleEngine = {
   canvas: document.getElementById('fx'),
   ctx: null,
   particles: [],
-  animId: null,
-
   init() {
     this.ctx = this.canvas.getContext('2d');
     this.resize();
     window.addEventListener('resize', () => this.resize());
     this.loop();
   },
-
   resize() {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
-    const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 14 : 32;
+    const count = window.innerWidth < 768 ? 14 : 30;
     this.particles = Array.from({ length: count }, () => ({
       x: Math.random() * this.canvas.width,
       y: Math.random() * this.canvas.height,
@@ -2217,40 +2212,31 @@ const ParticleEngine = {
       o: Math.random() * 6.28
     }));
   },
-
   loop() {
-    if (document.hidden) {
-      this.animId = requestAnimationFrame(() => this.loop());
-      return;
+    if (!document.hidden) {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      const isFirelink = STATE.prefs.theme === 'firelink';
+      for (let p of this.particles) {
+        p.y += isFirelink ? -p.v : p.v * 0.4;
+        p.x += Math.sin(p.o += 0.015) * 0.35;
+        if (p.y < -5) p.y = this.canvas.height + 5;
+        if (p.y > this.canvas.height + 5) p.y = -5;
+        this.ctx.beginPath();
+        this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        this.ctx.fillStyle = isFirelink ? `rgba(255, ${120 + p.r * 30 | 0}, 40, 0.65)` : 'rgba(203, 213, 225, 0.18)';
+        this.ctx.shadowBlur = isFirelink ? 6 : 0;
+        this.ctx.shadowColor = '#d97706';
+        this.ctx.fill();
+      }
     }
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    const isFirelink = STATE.prefs.theme === 'firelink';
-
-    for (let p of this.particles) {
-      p.y += isFirelink ? -p.v : p.v * 0.4;
-      p.x += Math.sin(p.o += 0.015) * 0.35;
-      if (p.y < -5) p.y = this.canvas.height + 5;
-      if (p.y > this.canvas.height + 5) p.y = -5;
-
-      this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      this.ctx.fillStyle = isFirelink ? `rgba(255, ${120 + p.r * 30 | 0}, 40, 0.65)` : 'rgba(203, 213, 225, 0.18)';
-      this.ctx.shadowBlur = isFirelink ? 6 : 0;
-      this.ctx.shadowColor = '#d97706';
-      this.ctx.fill();
-    }
-    this.animId = requestAnimationFrame(() => this.loop());
+    requestAnimationFrame(() => this.loop());
   }
 };
 
 /* ==========================================================================
    5. APPLICATION & CONTROLLERS
    ========================================================================== */
-const safeIcons = () => {
-  if (window.lucide && typeof lucide.createIcons === 'function') {
-    lucide.createIcons();
-  }
-};
+const safeIcons = () => { if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons(); };
 
 const App = {
   currentView: 'home',
@@ -2260,6 +2246,8 @@ const App = {
   chronicleScopeAll: false,
 
   init() {
+    this.checkBuildHash();
+    this.applyLanguage(STATE.prefs.lang || 'en');
     this.applyTheme(STATE.prefs.theme);
     this.applySidebar(STATE.prefs.collapsed);
     this.populateGameSelector();
@@ -2278,12 +2266,35 @@ const App = {
     this.initMapsModule();
     this.initJournalModule();
     this.initSpeedrunModule();
-    this.initNexusModule();
-    this.initSoapstoneModule();
-    this.initTierListModule();
-    this.renderNgPlusView();
     this.refreshDashboardStats();
     safeIcons();
+  },
+
+  checkBuildHash() {
+    if (location.hash && location.hash.startsWith('#build=')) {
+      try {
+        const b64 = location.hash.slice(7);
+        const decoded = JSON.parse(atob(b64));
+        if (decoded && decoded.game && decoded.build) {
+          STATE.prefs.game = decoded.game;
+          STATE.prefs.view = 'build';
+          STATE.build = decoded.build;
+          STATE.save('prefs');
+          STATE.save('build');
+        }
+      } catch {}
+    }
+  },
+
+  applyLanguage(lang) {
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dict.dir;
+    document.getElementById('lang-select').value = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (dict[k]) el.textContent = dict[k];
+    });
   },
 
   getCurrentTitle() {
@@ -2293,15 +2304,11 @@ const App = {
   renderUserProfileHeader() {
     const prof = STATE.profile;
     const dynamicTitle = this.getCurrentTitle();
-
     document.getElementById('side-avatar-img').src = prof.avatar;
     document.getElementById('side-user-name').textContent = prof.name || 'Unnamed Traveler';
     document.getElementById('side-user-title').textContent = dynamicTitle;
-
     const greetingEl = document.getElementById('home-greeting-title');
-    if (greetingEl) {
-      greetingEl.textContent = `Stand fast, ${dynamicTitle}.`;
-    }
+    if (greetingEl) greetingEl.textContent = `Stand fast, ${dynamicTitle}.`;
     const realmEl = document.getElementById('home-active-realm');
     if (realmEl) {
       const g = DATA.games.find(x => x.id === STATE.prefs.game);
@@ -2311,18 +2318,14 @@ const App = {
 
   populateGameSelector() {
     const sel = document.getElementById('active-game-select');
-    sel.innerHTML = DATA.games.map(g => {
-      const disabledAttr = g.available ? '' : 'disabled';
-      const label = g.available ? g.name : `${g.name} (Coming Soon)`;
-      return `<option value="${g.id}" ${g.id === STATE.prefs.game ? 'selected' : ''} ${disabledAttr}>${label}</option>`;
-    }).join('');
-
+    sel.innerHTML = DATA.games.map(g => `<option value="${g.id}" ${g.id === STATE.prefs.game ? 'selected' : ''}>${g.name}</option>`).join('');
     sel.onchange = (e) => {
       const g = DATA.games.find(x => x.id === e.target.value);
-      if (g && g.available) {
+      if (g) {
         STATE.prefs.game = g.id;
         STATE.prefs.theme = g.theme;
         STATE.save('prefs');
+        this.activeWikiFilter = 'All';
         this.applyTheme(g.theme);
         this.renderUserProfileHeader();
         this.initBuildModule();
@@ -2331,19 +2334,15 @@ const App = {
         this.renderQuestView();
         this.renderChronicles();
         this.initSpeedrunModule();
-        this.initTierListModule();
-        this.renderNgPlusView();
-        if (this.currentView === 'wiki_weapon' || this.currentView === 'wiki_boss') {
-          this.renderWikiView(this.wikiMode);
-        }
+        this.initMapsModule();
+        if (this.currentView === 'wiki_weapon' || this.currentView === 'wiki_boss') this.renderWikiView(this.wikiMode);
       }
     };
   },
 
   applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    const isBlood = theme === 'bloodmoon';
-    const iconName = isBlood ? 'moon' : 'sun-dim';
+    const iconName = theme === 'bloodmoon' ? 'moon' : 'sun-dim';
     document.getElementById('btn-theme').innerHTML = `<i data-lucide="${iconName}"></i>`;
     document.getElementById('m-th').innerHTML = `<i data-lucide="${iconName}"></i>`;
     safeIcons();
@@ -2360,23 +2359,16 @@ const App = {
     this.currentView = viewId;
     STATE.prefs.view = viewId;
     STATE.save('prefs');
-
     document.body.classList.remove('open');
-
-    document.querySelectorAll('#nav .it').forEach(btn => {
-      btn.classList.toggle('on', btn.dataset.view === viewId);
-    });
-
+    document.querySelectorAll('#nav .it').forEach(btn => btn.classList.toggle('on', btn.dataset.view === viewId));
     document.querySelectorAll('.view-container').forEach(c => c.classList.remove('active'));
 
-    if (viewId === 'wiki_weapon') {
-      this.wikiMode = 'weapon';
+    if (viewId === 'wiki_weapon' || viewId === 'wiki_boss') {
+      const nextMode = viewId === 'wiki_weapon' ? 'weapon' : 'boss';
+      if (this.wikiMode !== nextMode) this.activeWikiFilter = 'All';
+      this.wikiMode = nextMode;
       document.getElementById('v-wiki').classList.add('active');
-      this.renderWikiView('weapon');
-    } else if (viewId === 'wiki_boss') {
-      this.wikiMode = 'boss';
-      document.getElementById('v-wiki').classList.add('active');
-      this.renderWikiView('boss');
+      this.renderWikiView(nextMode);
     } else {
       const target = document.getElementById(`v-${viewId}`);
       if (target) target.classList.add('active');
@@ -2390,10 +2382,6 @@ const App = {
     if (viewId === 'chronicles') this.renderChronicles();
     if (viewId === 'maps') this.initMapsModule();
     if (viewId === 'journal') this.renderJournalList();
-    if (viewId === 'nexus') this.initNexusModule();
-    if (viewId === 'tierlist') this.initTierListModule();
-    if (viewId === 'ngplus') this.renderNgPlusView();
-
     safeIcons();
   },
 
@@ -2401,17 +2389,12 @@ const App = {
     const modal = document.getElementById('profile-modal');
     modal.classList.add('on');
     const prof = STATE.profile;
-
     document.getElementById('modal-avatar-preview').src = prof.avatar;
     document.getElementById('prof-input-name').value = prof.name || '';
     document.getElementById('prof-realm-title').textContent = this.getCurrentTitle();
     document.getElementById('prof-input-blade').value = prof.favoriteBlade || '';
     document.getElementById('prof-input-nemesis').value = prof.favoriteBoss || '';
-    document.getElementById('prof-input-map').value = prof.favoriteMap || '';
-    document.getElementById('prof-input-hated').value = prof.hatedMap || '';
-
-    const presetBox = document.getElementById('avatar-presets-box');
-    presetBox.innerHTML = DATA.defaultAvatars.map((url) => `
+    document.getElementById('avatar-presets-box').innerHTML = DATA.defaultAvatars.map(url => `
       <img src="${url}" class="avatar-img" style="cursor:pointer;border-color:${url === prof.avatar ? 'var(--accent)' : 'var(--line)'}" onclick="App.setModalAvatar('${url}')">
     `).join('');
   },
@@ -2422,73 +2405,59 @@ const App = {
   },
 
   bindEvents() {
-    document.querySelectorAll('#nav .it').forEach(btn => {
-      btn.onclick = () => this.navigate(btn.dataset.view);
-    });
-
+    document.querySelectorAll('#nav .it').forEach(btn => btn.onclick = () => this.navigate(btn.dataset.view));
+    document.getElementById('lang-select').onchange = (e) => {
+      STATE.prefs.lang = e.target.value;
+      STATE.save('prefs');
+      this.applyLanguage(STATE.prefs.lang);
+    };
     document.getElementById('btn-col').onclick = () => {
       STATE.prefs.collapsed = !STATE.prefs.collapsed;
       STATE.save('prefs');
       this.applySidebar(STATE.prefs.collapsed);
     };
-
     const toggleTheme = () => {
-      const next = STATE.prefs.theme === 'bloodmoon' ? 'firelink' : 'bloodmoon';
-      STATE.prefs.theme = next;
+      STATE.prefs.theme = STATE.prefs.theme === 'bloodmoon' ? 'firelink' : 'bloodmoon';
       STATE.save('prefs');
-      this.applyTheme(next);
+      this.applyTheme(STATE.prefs.theme);
     };
     document.getElementById('btn-theme').onclick = toggleTheme;
     document.getElementById('m-th').onclick = toggleTheme;
-
     document.getElementById('btn-burger').onclick = () => document.body.classList.add('open');
     document.getElementById('scrim').onclick = () => document.body.classList.remove('open');
 
+    const profModal = document.getElementById('profile-modal');
     document.getElementById('btn-open-profile').onclick = () => this.openProfileModal();
     document.getElementById('m-profile').onclick = () => this.openProfileModal();
-    document.getElementById('btn-close-profile').onclick = () => document.getElementById('profile-modal').classList.remove('on');
+    document.getElementById('btn-close-profile').onclick = () => profModal.classList.remove('on');
+    profModal.onclick = (e) => { if (e.target === profModal) profModal.classList.remove('on'); };
 
     document.getElementById('btn-save-profile').onclick = () => {
       STATE.profile.name = document.getElementById('prof-input-name').value.trim() || 'Ashen Traveler';
       STATE.profile.favoriteBlade = document.getElementById('prof-input-blade').value.trim();
       STATE.profile.favoriteBoss = document.getElementById('prof-input-nemesis').value.trim();
-      STATE.profile.favoriteMap = document.getElementById('prof-input-map').value.trim();
-      STATE.profile.hatedMap = document.getElementById('prof-input-hated').value.trim();
       STATE.save('profile');
       this.renderUserProfileHeader();
-      document.getElementById('profile-modal').classList.remove('on');
+      profModal.classList.remove('on');
     };
 
     document.getElementById('avatar-file-input').onchange = (e) => {
       const file = e.target.files[0];
       if (file) {
         const reader = new FileReader();
-        reader.onload = (re) => {
-          this.setModalAvatar(re.target.result);
-        };
+        reader.onload = (re) => this.setModalAvatar(re.target.result);
         reader.readAsDataURL(file);
       }
     };
 
     document.getElementById('btn-export-backup').onclick = async () => {
       const code = BackupManager.export();
-      try {
-        await navigator.clipboard.writeText(code);
-        alert('Vault backup code copied to clipboard successfully!');
-      } catch {
-        prompt('Copy your vault code below:', code);
-      }
+      try { await navigator.clipboard.writeText(code); alert('Vault backup code copied to clipboard!'); }
+      catch { prompt('Copy your vault code:', code); }
     };
-
     document.getElementById('input-import-backup').onchange = (e) => {
-      const success = BackupManager.import(e.target.value);
-      if (success) {
-        alert('Vault restored successfully! The archive will now refresh.');
-        location.reload();
-      } else {
-        alert('Invalid vault code. Please verify the copied string.');
-        e.target.value = '';
-      }
+      if (BackupManager.import(e.target.value)) { alert('Vault restored! Reloading...'); location.reload(); }
+      else { alert('Invalid vault code.'); e.target.value = ''; }
     };
 
     document.getElementById('btn-toggle-quest-scope').onclick = (e) => {
@@ -2496,7 +2465,6 @@ const App = {
       e.target.textContent = this.questScopeAll ? 'Showing: All Realms' : 'Showing: Active Game';
       this.renderQuestView();
     };
-
     document.getElementById('btn-toggle-chronicle-scope').onclick = (e) => {
       this.chronicleScopeAll = !this.chronicleScopeAll;
       e.target.textContent = this.chronicleScopeAll ? 'Showing: All Realms' : 'Showing: Active Game';
@@ -2507,7 +2475,6 @@ const App = {
     const palInput = document.getElementById('pal-input');
     const openPal = () => { pal.classList.add('on'); palInput.value = ''; this.filterPalette(''); palInput.focus(); };
     const closePal = () => pal.classList.remove('on');
-
     document.getElementById('btn-search').onclick = openPal;
     document.getElementById('m-sr').onclick = openPal;
     pal.onclick = (e) => { if (e.target === pal) closePal(); };
@@ -2518,10 +2485,7 @@ const App = {
         e.preventDefault();
         pal.classList.contains('on') ? closePal() : openPal();
       }
-      if (e.key === 'Escape') {
-        closePal();
-        document.getElementById('profile-modal').classList.remove('on');
-      }
+      if (e.key === 'Escape') { closePal(); profModal.classList.remove('on'); }
     });
   },
 
@@ -2531,69 +2495,42 @@ const App = {
     const items = [
       ...DATA.weapons.map(w => ({ name: w.name, sub: `${w.game} · ${w.type}`, action: () => { App.navigate('wiki_weapon'); App.selectWikiDetail(w.name, 'weapon'); } })),
       ...Object.entries(DATA.bosses).flatMap(([g, bs]) => bs.map(b => ({ name: b.name, sub: `${g} · Boss`, action: () => { App.navigate('wiki_boss'); App.selectWikiDetail(b.name, 'boss'); } }))),
-      { name: 'Sanctuary Portal', sub: 'Home', action: () => App.navigate('home') },
-      { name: 'Smart Build & Shell Planner', sub: 'Tool', action: () => App.navigate('build') },
+      { name: 'Smart Build Planner', sub: 'Tool', action: () => App.navigate('build') },
       { name: 'Speedrunner Split Timer', sub: 'Tool', action: () => App.navigate('speedrun') },
-      { name: 'Lore Nexus Web', sub: 'Lore Graph', action: () => App.navigate('nexus') },
-      { name: 'Soapstone Message Forge', sub: 'Community', action: () => App.navigate('soapstone') },
-      { name: 'Boss Tier List Maker', sub: 'Ranking', action: () => App.navigate('tierlist') },
-      { name: 'NG+ Readiness Guide', sub: 'Checklist', action: () => App.navigate('ngplus') },
-      { name: 'Daily Souls-dle', sub: 'Game', action: () => App.navigate('dle') },
       { name: 'Boss Death Counter', sub: 'Tracker', action: () => App.navigate('death') },
-      { name: 'World Chronicles', sub: 'Archive', action: () => App.navigate('chronicles') },
-      { name: 'Configure Player Crest', sub: 'Account Profile', action: () => App.openProfileModal() },
-      { name: 'Interactive Cartography', sub: 'Maps', action: () => App.navigate('maps') },
-      { name: 'Scrawled Journal & Floor Inscriptions', sub: 'Notes', action: () => App.navigate('journal') }
+      { name: 'Platinum & NG+ Guide', sub: 'Checklist', action: () => App.navigate('plat') },
+      { name: 'Daily Souls-dle', sub: 'Game', action: () => App.navigate('dle') }
     ];
-
     const filtered = items.filter(i => i.name.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q)).slice(0, 8);
-    box.innerHTML = filtered.map((it, idx) => `
-      <div class="tile" data-idx="${idx}" style="padding:10px 14px">
-        <div><b>${it.name}</b><p style="font-size:.78rem;color:var(--mute)">${it.sub}</p></div>
-      </div>
-    `).join('');
-
+    box.innerHTML = filtered.map((it, idx) => `<div class="tile" data-idx="${idx}" style="padding:10px 14px"><div><b>${it.name}</b><p style="font-size:.78rem;color:var(--mute)">${it.sub}</p></div></div>`).join('');
     box.querySelectorAll('.tile').forEach((btn, idx) => {
-      btn.onclick = () => {
-        document.getElementById('pal').classList.remove('on');
-        filtered[idx].action();
-      };
+      btn.onclick = () => { document.getElementById('pal').classList.remove('on'); filtered[idx].action(); };
     });
   },
 
   refreshDashboardStats() {
-    const totalDeaths = Object.values(STATE.deaths).reduce((a, b) => a + b, 0);
-    const totalQuests = Object.values(STATE.quests).filter(Boolean).length;
-    const totalTrophies = Object.values(STATE.trophies).filter(Boolean).length;
-    document.getElementById('dash-deaths').textContent = totalDeaths;
+    document.getElementById('dash-deaths').textContent = Object.values(STATE.deaths).reduce((a, b) => a + b, 0);
     document.getElementById('dash-streak').textContent = STATE.dle.streak || 0;
-    document.getElementById('dash-quests').textContent = totalQuests;
-    document.getElementById('dash-trophies').textContent = totalTrophies;
+    document.getElementById('dash-quests').textContent = Object.values(STATE.quests).filter(Boolean).length;
+    document.getElementById('dash-trophies').textContent = Object.values(STATE.trophies).filter(Boolean).length;
   },
 
   /* --------------------------------------------------------------------------
-     5.1 SMART BUILD & SHELL PLANNER (Caps, Equip Load, Summon Range, Loadouts)
+     5.1 SMART BUILD PLANNER (Fixed stat lengths + Auto-Optimize + Share URL)
      -------------------------------------------------------------------------- */
   initBuildModule() {
     const game = STATE.prefs.game;
     const classList = DATA.classes[game] || DATA.classes.er;
 
     let statNames = ['Vigor', 'Mind', 'Endurance', 'Strength', 'Dexterity', 'Intelligence', 'Faith', 'Arcane'];
-    if (game === 'nioh1' || game === 'nioh2' || game === 'nioh3') statNames = ['Body (Health)', 'Heart (Ki)', 'Courage', 'Stamina', 'Strength', 'Skill', 'Dexterity', 'Magic'];
-    if (game === 'khazan') statNames = ['Vitality', 'Stamina', 'Willpower', 'Strength', 'Agility', 'Bloodlust', 'Armor', 'Focus'];
-    if (game === 'thymesia') statNames = ['Vitality', 'Plague', 'Energy', 'Strength', 'Agility', 'Deflect', 'Feather', 'Alchemy'];
+    if (game === 'nioh1' || game === 'nioh2' || game === 'nioh3') statNames = ['Body', 'Heart', 'Courage', 'Stamina', 'Strength', 'Skill', 'Dexterity', 'Magic'];
     if (game === 'bb') statNames = ['Vitality', 'Endurance', 'Strength', 'Skill', 'Bloodtinge', 'Arcane'];
     if (game === 'lop') statNames = ['Vitality', 'Vigor', 'Capacity', 'Motivity', 'Technique', 'Advance'];
-    if (game === 'bmw') statNames = ['Max Health', 'Max Mana', 'Stamina', 'Attack', 'Defense', 'Crit Rate', 'Qi / Spell', 'Recovery'];
-    if (game === 'tlf') statNames = ['Vitality', 'Mind', 'Endurance', 'Strength', 'Dexterity', 'Arcane', 'Blood', 'Defense'];
-    if (game === 'wl') statNames = ['Wood', 'Fire', 'Earth', 'Metal', 'Water', 'Deflect', 'Qi', 'Morale'];
-    if (game === 'hk' || game === 'hks') statNames = ['Masks', 'Soul / Silk', 'Nail Art', 'Strength', 'Agility', 'Focus', 'Charm', 'Void'];
-    if (game === 'blas1' || game === 'blas2') statNames = ['Vitality', 'Fervor', 'Strength', 'Rosary', 'Prayer', 'Guilt', 'Zeal', 'Tears'];
-    if (game === 'ms1' || game === 'ms2') statNames = ['Durability', 'Stamina', 'Resolve', 'Strength', 'Harden', 'Riposte', 'Tar', 'Nectar'];
 
     const classSelect = document.getElementById('build-class');
     classSelect.innerHTML = classList.map((c, idx) => `<option value="${idx}">${c.name} (Base Lvl ${c.lvl})</option>`).join('');
-    classSelect.value = STATE.build.classIdx < classList.length ? STATE.build.classIdx : 0;
+    if (STATE.build.classIdx >= classList.length) STATE.build.classIdx = 0;
+    classSelect.value = STATE.build.classIdx;
 
     const upgSelect = document.getElementById('build-upgrade');
     upgSelect.innerHTML = Array.from({ length: 26 }, (_, i) => `<option value="${i}">+${i}</option>`).join('');
@@ -2604,11 +2541,13 @@ const App = {
 
     const gameName = DATA.games.find(g => g.id === game)?.name || 'Elden Ring';
     const availWeapons = DATA.weapons.filter(w => w.game === gameName);
+    const weaponList = availWeapons.length ? availWeapons : DATA.weapons;
     const weaponSelect = document.getElementById('build-weapon');
-    weaponSelect.innerHTML = (availWeapons.length ? availWeapons : DATA.weapons).map((w, idx) => `<option value="${idx}">${w.name}</option>`).join('');
-    weaponSelect.value = 0;
+    weaponSelect.innerHTML = weaponList.map((w, idx) => `<option value="${idx}">${w.name}</option>`).join('');
+    if (STATE.build.weaponIdx >= weaponList.length) STATE.build.weaponIdx = 0;
+    weaponSelect.value = STATE.build.weaponIdx;
 
-    const affinities = ['Standard', 'Heavy / Motivity', 'Keen / Technique', 'Quality / Balanced', 'Magic / Arcane', 'Fire / Holy', 'Sacred / Lightning', 'Advance / Elemental'];
+    const affinities = ['Standard', 'Heavy / Motivity', 'Keen / Technique', 'Quality / Balanced', 'Magic / Arcane', 'Fire / Holy', 'Sacred / Lightning'];
     const affSelect = document.getElementById('build-affinity');
     affSelect.innerHTML = affinities.map(a => `<option value="${a}">${a}</option>`).join('');
     affSelect.value = STATE.build.affinity || 'Standard';
@@ -2622,10 +2561,17 @@ const App = {
     const renderSliders = () => {
       const selectedClass = classList[classSelect.value] || classList[0];
       const box = document.getElementById('build-sliders');
+      // Normalize stats array length to match current game's statNames
+      const normalized = statNames.map((_, i) => {
+        const baseVal = (selectedClass.stats && selectedClass.stats[i] != null) ? selectedClass.stats[i] : 10;
+        const savedVal = STATE.build.stats[i];
+        return Math.max(baseVal, savedVal != null ? savedVal : baseVal);
+      });
+      STATE.build.stats = normalized;
+
       box.innerHTML = statNames.map((name, i) => {
-        const baseVal = (selectedClass.stats && selectedClass.stats[i]) ? selectedClass.stats[i] : 10;
-        const currentVal = Math.max(baseVal, STATE.build.stats[i] || baseVal);
-        STATE.build.stats[i] = currentVal;
+        const baseVal = (selectedClass.stats && selectedClass.stats[i] != null) ? selectedClass.stats[i] : 10;
+        const currentVal = STATE.build.stats[i];
         return `
           <div class="sl">
             <span>${name}</span>
@@ -2638,7 +2584,7 @@ const App = {
 
       box.querySelectorAll('input[type=range]').forEach(input => {
         input.oninput = (e) => {
-          const idx = e.target.dataset.statIdx;
+          const idx = +e.target.dataset.statIdx;
           const val = +e.target.value;
           STATE.build.stats[idx] = val;
           document.getElementById(`stat-val-${idx}`).textContent = val;
@@ -2651,25 +2597,44 @@ const App = {
 
     classSelect.onchange = () => {
       STATE.build.classIdx = +classSelect.value;
-      const c = classList[STATE.build.classIdx];
-      STATE.build.stats = [...c.stats];
+      STATE.build.stats = [...(classList[STATE.build.classIdx].stats || [10,10,10,10,10,10])];
       renderSliders();
     };
-
     armorSelect.onchange = () => { STATE.build.armorWt = +armorSelect.value; this.calculateBuildAR(); };
     weaponSelect.onchange = () => { STATE.build.weaponIdx = +weaponSelect.value; this.calculateBuildAR(); };
     affSelect.onchange = () => { STATE.build.affinity = affSelect.value; this.calculateBuildAR(); };
     upgSelect.onchange = () => { STATE.build.upgrade = +upgSelect.value; this.calculateBuildAR(); };
 
+    document.getElementById('btn-auto-optimize').onclick = () => {
+      const selectedClass = classList[STATE.build.classIdx] || classList[0];
+      const w = weaponList[STATE.build.weaponIdx] || weaponList[0];
+      const newStats = statNames.map((_, i) => (selectedClass.stats && selectedClass.stats[i]) ? selectedClass.stats[i] : 10);
+      // Allocate sensible meta Lvl 125 spread: 50 Vig, 25 End, rest into primary scaling stat
+      newStats[0] = Math.max(newStats[0], 50);
+      if (newStats.length > 2) newStats[2] = Math.max(newStats[2], 25);
+      const sc = w.scales || {};
+      let primaryIdx = 3;
+      if (sc.d === 'S' || sc.d === 'A' || sc.d === 'B') primaryIdx = Math.min(4, newStats.length - 1);
+      else if (sc.i === 'S' || sc.i === 'A' || sc.i === 'B') primaryIdx = Math.min(5, newStats.length - 1);
+      else if (sc.f === 'S' || sc.f === 'A' || sc.f === 'B') primaryIdx = Math.min(6, newStats.length - 1);
+      newStats[primaryIdx] = Math.min(80, Math.max(newStats[primaryIdx], 60));
+      STATE.build.stats = newStats;
+      STATE.build.upgrade = 25;
+      upgSelect.value = 25;
+      renderSliders();
+    };
+
+    document.getElementById('btn-share-build').onclick = async () => {
+      const encoded = btoa(JSON.stringify({ game: STATE.prefs.game, build: STATE.build }));
+      const shareUrl = `${location.origin}${location.pathname}#build=${encoded}`;
+      try { await navigator.clipboard.writeText(shareUrl); alert('Shareable Build URL copied to clipboard!'); }
+      catch { prompt('Copy Build URL:', shareUrl); }
+    };
+
     document.getElementById('btn-save-loadout').onclick = () => {
       const name = document.getElementById('build-save-name').value.trim();
       if (!name) { alert('Enter a name for your build loadout.'); return; }
-      STATE.savedBuilds.unshift({
-        id: 'bld_' + Date.now(),
-        name,
-        game: STATE.prefs.game,
-        build: JSON.parse(JSON.stringify(STATE.build))
-      });
+      STATE.savedBuilds.unshift({ id: 'bld_' + Date.now(), name, game: STATE.prefs.game, build: JSON.parse(JSON.stringify(STATE.build)) });
       STATE.save('savedBuilds');
       document.getElementById('build-save-name').value = '';
       this.renderSavedLoadouts();
@@ -2681,7 +2646,6 @@ const App = {
 
   renderSavedLoadouts() {
     const list = STATE.savedBuilds.filter(b => b.game === STATE.prefs.game);
-    document.getElementById('saved-builds-count').textContent = `${list.length} saved for this game`;
     const box = document.getElementById('saved-loadouts-list');
     if (!list.length) {
       box.innerHTML = '<span style="font-size:.78rem;color:var(--mute)">No saved loadouts yet for this game.</span>';
@@ -2698,11 +2662,7 @@ const App = {
 
   loadSavedBuild(id) {
     const found = STATE.savedBuilds.find(b => b.id === id);
-    if (found) {
-      STATE.build = JSON.parse(JSON.stringify(found.build));
-      STATE.save('build');
-      this.initBuildModule();
-    }
+    if (found) { STATE.build = JSON.parse(JSON.stringify(found.build)); STATE.save('build'); this.initBuildModule(); }
   },
 
   deleteSavedBuild(id) {
@@ -2718,10 +2678,9 @@ const App = {
 
     const baseSum = selectedClass.stats.reduce((a, b) => a + b, 0);
     const currentSum = STATE.build.stats.slice(0, selectedClass.stats.length).reduce((a, b) => a + b, 0);
-    const calculatedLvl = selectedClass.lvl + (currentSum - baseSum);
-    document.getElementById('build-lvl').textContent = `Level / Rank ${calculatedLvl}`;
+    const calculatedLvl = Math.max(1, selectedClass.lvl + (currentSum - baseSum));
+    document.getElementById('build-lvl').textContent = `Level ${calculatedLvl}`;
 
-    // Summon & Invasion Range Calculation
     const coopMin = Math.max(1, Math.floor(calculatedLvl * 0.9) - 10);
     const coopMax = Math.ceil(calculatedLvl * 1.1) + 10;
     const invMin = Math.max(1, Math.floor(calculatedLvl * 0.9));
@@ -2733,7 +2692,6 @@ const App = {
     const weaponList = DATA.weapons.filter(w => w.game === gameName);
     const weapon = (weaponList.length ? weaponList : DATA.weapons)[STATE.build.weaponIdx] || DATA.weapons[0];
 
-    // Equip Load & Dodge Roll Tier
     const endStat = STATE.build.stats[2] || 10;
     const maxEquipLoad = 45 + (endStat * 1.5);
     const curEquipLoad = (weapon.weight || 5.0) + (STATE.build.armorWt || 12.5);
@@ -2742,27 +2700,14 @@ const App = {
     const tierEl = document.getElementById('equip-roll-tier');
     const barEl = document.getElementById('equip-roll-bar');
     barEl.style.width = `${Math.min(100, ratio)}%`;
-    if (ratio < 30) {
-      tierEl.textContent = 'LIGHT ROLL';
-      tierEl.style.color = '#38bdf8';
-      barEl.style.background = '#38bdf8';
-    } else if (ratio < 70) {
-      tierEl.textContent = 'MEDIUM ROLL';
-      tierEl.style.color = '#4ade80';
-      barEl.style.background = '#4ade80';
-    } else {
-      tierEl.textContent = 'HEAVY (FAT) ROLL';
-      tierEl.style.color = '#f87171';
-      barEl.style.background = '#f87171';
-    }
+    if (ratio < 30) { tierEl.textContent = 'LIGHT ROLL'; tierEl.style.color = '#38bdf8'; barEl.style.background = '#38bdf8'; }
+    else if (ratio < 70) { tierEl.textContent = 'MEDIUM ROLL'; tierEl.style.color = '#4ade80'; barEl.style.background = '#4ade80'; }
+    else { tierEl.textContent = 'HEAVY (FAT) ROLL'; tierEl.style.color = '#f87171'; barEl.style.background = '#f87171'; }
 
-    const upgLevel = +STATE.build.upgrade || 0;
-    const upgMult = 1 + (upgLevel * 0.055);
-
+    const upgMult = 1 + ((+STATE.build.upgrade || 0) * 0.055);
     const stats = STATE.build.stats;
     const str = stats[3] || 10, dex = stats[4] || 10, int = stats[5] || 10, fth = stats[6] || 10, arc = stats[7] || 10;
     const curve = (val) => Math.pow(Math.min(val, 99) / 99, 0.72) * (val > 60 ? 0.9 : 1);
-
     const gradeMap = { S: 1.4, A: 1.1, B: 0.85, C: 0.6, D: 0.35, E: 0.15 };
     const sc = weapon.scales || {};
     let strBonus = (gradeMap[sc.s] || 0) * curve(str);
@@ -2771,19 +2716,18 @@ const App = {
     let fthBonus = (gradeMap[sc.f] || 0) * curve(fth);
     let arcBonus = (gradeMap[sc.a] || 0) * curve(arc);
 
-    if (STATE.build.affinity.includes('Heavy') || STATE.build.affinity.includes('Motivity')) strBonus *= 1.4;
-    if (STATE.build.affinity.includes('Keen') || STATE.build.affinity.includes('Technique')) dexBonus *= 1.4;
+    if (STATE.build.affinity.includes('Heavy')) strBonus *= 1.4;
+    if (STATE.build.affinity.includes('Keen')) dexBonus *= 1.4;
 
     const phys = (weapon.baseP || 0) * upgMult * (1 + strBonus + dexBonus);
     const magic = (weapon.baseM || 0) * upgMult * (1 + intBonus);
     const fire = (weapon.baseF || 0) * upgMult * (1 + fthBonus + arcBonus * 0.5);
 
-    const total = Math.round(phys + magic + fire);
-    document.getElementById('build-ar-total').textContent = total;
+    document.getElementById('build-ar-total').textContent = Math.round(phys + magic + fire);
     document.getElementById('build-ar-breakdown').innerHTML = `
-      <div><b>${Math.round(phys)}</b>Physical / Slash</div>
-      <div><b>${Math.round(magic)}</b>Magic / Ergo / Soul</div>
-      <div><b>${Math.round(fire)}</b>Fire / Holy / Elemental</div>
+      <div><b>${Math.round(phys)}</b>Physical</div>
+      <div><b>${Math.round(magic)}</b>Magic / Soul</div>
+      <div><b>${Math.round(fire)}</b>Fire / Holy</div>
     `;
     STATE.save('build');
   },
@@ -2793,45 +2737,24 @@ const App = {
      -------------------------------------------------------------------------- */
   initDleModule() {
     const today = Math.floor(Date.now() / 864e5);
-    if (STATE.dle.day !== today) {
-      STATE.dle = { ...STATE.dle, day: today, guesses: [], done: false };
-      STATE.save('dle');
-    }
-
+    if (STATE.dle.day !== today) { STATE.dle = { ...STATE.dle, day: today, guesses: [], done: false }; STATE.save('dle'); }
     const select = document.getElementById('dle-select');
     select.innerHTML = DATA.weapons.map(w => `<option value="${w.name}">${w.name} (${w.game})</option>`).join('');
-
     const targetWeapon = DATA.weapons[(Math.imul(today, 2654435761) >>> 0) % DATA.weapons.length];
     const gradeRanks = { E: 1, D: 2, C: 3, B: 4, A: 5, S: 6 };
 
     const renderGuesses = () => {
       const box = document.getElementById('dle-guesses-box');
-      let html = ['Name', 'Game', 'Type', 'Scale Tier', 'Weight', 'Source'].map(h => `<div class="h">${h}</div>`).join('');
-
+      let html = ['Name', 'Game', 'Type', 'Scale', 'Weight', 'Source'].map(h => `<div class="h">${h}</div>`).join('');
       STATE.dle.guesses.forEach(gName => {
         const item = DATA.weapons.find(w => w.name === gName);
         if (!item) return;
-
         const curTier = gradeRanks[item.scaleGrade] || 0;
         const targetTier = gradeRanks[targetWeapon.scaleGrade] || 0;
-        let scaleDiff = item.scaleGrade;
-        let scaleClass = 'no';
-        if (curTier === targetTier) {
-          scaleClass = 'ok';
-        } else {
-          scaleClass = 'hi';
-          scaleDiff += curTier < targetTier ? ' ▲' : ' ▼';
-        }
-
-        let wtDiff = item.weight.toString();
-        let wtClass = 'no';
-        if (item.weight === targetWeapon.weight) {
-          wtClass = 'ok';
-        } else {
-          wtClass = 'hi';
-          wtDiff += item.weight < targetWeapon.weight ? ' ▲' : ' ▼';
-        }
-
+        const scaleClass = curTier === targetTier ? 'ok' : 'hi';
+        const scaleDiff = item.scaleGrade + (curTier === targetTier ? '' : (curTier < targetTier ? ' ▲' : ' ▼'));
+        const wtClass = item.weight === targetWeapon.weight ? 'ok' : 'hi';
+        const wtDiff = item.weight + (item.weight === targetWeapon.weight ? '' : (item.weight < targetWeapon.weight ? ' ▲' : ' ▼'));
         html += `
           <div style="font-weight:600">${item.name}</div>
           <div class="dle-cell ${item.game === targetWeapon.game ? 'ok' : 'no'}">${item.game}</div>
@@ -2841,21 +2764,15 @@ const App = {
           <div class="dle-cell ${item.dlc === targetWeapon.dlc ? 'ok' : 'no'}">${item.dlc ? 'DLC' : 'Base'}</div>
         `;
       });
-
       box.innerHTML = html;
-
       document.getElementById('dle-stat-played').textContent = STATE.dle.played;
       document.getElementById('dle-stat-wins').textContent = STATE.dle.wins;
       document.getElementById('dle-stat-streak').textContent = STATE.dle.streak;
       document.getElementById('dle-stat-best').textContent = STATE.dle.best;
-
-      const resultMsg = document.getElementById('dle-result-msg');
       if (STATE.dle.done) {
         document.getElementById('dle-submit-btn').disabled = true;
         const won = STATE.dle.guesses.at(-1) === targetWeapon.name;
-        resultMsg.textContent = won
-          ? `VICTORY ACHIEVED! Today's armament was indeed ${targetWeapon.name}.`
-          : `YOU DIED. Today's secret armament was ${targetWeapon.name}.`;
+        document.getElementById('dle-result-msg').textContent = won ? `VICTORY! Today's armament: ${targetWeapon.name}.` : `YOU DIED. It was ${targetWeapon.name}.`;
       }
     };
 
@@ -2863,10 +2780,8 @@ const App = {
       if (STATE.dle.done) return;
       const guess = select.value;
       if (STATE.dle.guesses.includes(guess)) return;
-
       STATE.dle.guesses.push(guess);
       const won = guess === targetWeapon.name;
-
       if (won || STATE.dle.guesses.length >= 6) {
         STATE.dle.done = true;
         STATE.dle.played++;
@@ -2874,15 +2789,12 @@ const App = {
           STATE.dle.wins++;
           STATE.dle.streak = (STATE.dle.lastDay === today - 1) ? STATE.dle.streak + 1 : 1;
           STATE.dle.best = Math.max(STATE.dle.best, STATE.dle.streak);
-        } else {
-          STATE.dle.streak = 0;
-        }
+        } else STATE.dle.streak = 0;
         STATE.dle.lastDay = today;
       }
       STATE.save('dle');
       renderGuesses();
     };
-
     renderGuesses();
   },
 
@@ -2890,10 +2802,9 @@ const App = {
      5.3 ROULETTE
      -------------------------------------------------------------------------- */
   initRouletteModule() {
-    const W = ['Ruyi Jingu Bang / Staff Only', 'Two Dragons Sword', 'Nightfall Blade / Gothic Sickle', 'Podao of Vigilance', 'Pure Nail Only', 'Torch / Broken Straight Sword', 'Mea Culpa / Veredicto', 'Martyr’s Blade / Colossal', 'Bare Fists / Foundling Form', 'Great Club'];
-    const A = ['No Armor / Naked', 'Starting Rags only', 'Heaviest Set (Fat Roll Required)', 'No Prosthetic / No Legion Arm', 'Guilt / Penance Mode'];
-    const R = ['No Pulse Cell / Flask healing', 'Deflect / Parry only finish', 'No Spell transformations', 'Hudless Cinema Run'];
-
+    const W = ['Staff Only', 'Two Dragons Sword', 'Katana Only', 'Pure Nail Only', 'Broken Straight Sword', 'Colossal Greatsword', 'Bare Fists', 'Great Club'];
+    const A = ['No Armor / Naked', 'Starting Rags Only', 'Heaviest Set (Fat Roll)', 'No Shield / No Parry'];
+    const R = ['No Healing Flasks', 'Parry / Deflect Only', 'No Summons / Spirits', 'HUDless Cinema Run'];
     let currentFate = null;
     const spinBtn = document.getElementById('btn-spin-roulette');
     const copyBtn = document.getElementById('btn-copy-roulette');
@@ -2904,76 +2815,37 @@ const App = {
       spinBtn.disabled = true;
       let count = 0;
       const interval = setInterval(() => {
-        currentFate = {
-          w: W[Math.floor(Math.random() * W.length)],
-          a: A[Math.floor(Math.random() * A.length)],
-          r: R[Math.floor(Math.random() * R.length)]
-        };
-        box.innerHTML = `
-          <div class="row"><span>Weapon Style</span><b>${currentFate.w}</b></div>
-          <div class="row"><span>Armor / Shell Restriction</span><b>${currentFate.a}</b></div>
-          <div class="row"><span>Special Law / Penance</span><b>${currentFate.r}</b></div>
-        `;
-        if (++count > 12) {
-          clearInterval(interval);
-          spinBtn.disabled = false;
-          copyBtn.disabled = false;
-          cardBtn.disabled = false;
-        }
+        currentFate = { w: W[Math.floor(Math.random() * W.length)], a: A[Math.floor(Math.random() * A.length)], r: R[Math.floor(Math.random() * R.length)] };
+        box.innerHTML = `<div class="row"><span>Weapon Style</span><b>${currentFate.w}</b></div><div class="row"><span>Armor Restriction</span><b>${currentFate.a}</b></div><div class="row"><span>Special Law</span><b>${currentFate.r}</b></div>`;
+        if (++count > 12) { clearInterval(interval); spinBtn.disabled = false; copyBtn.disabled = false; cardBtn.disabled = false; }
       }, 65);
     };
-
-    copyBtn.onclick = async () => {
-      if (!currentFate) return;
-      const text = `The Ashen Challenge: Weapon [${currentFate.w}] | Armor/Shell [${currentFate.a}] | Rule [${currentFate.r}]`;
-      await navigator.clipboard.writeText(text);
-      alert('Challenge copied to clipboard!');
-    };
-
+    copyBtn.onclick = async () => { if (currentFate) { await navigator.clipboard.writeText(`Ashen Challenge: ${currentFate.w} | ${currentFate.a} | ${currentFate.r}`); alert('Copied!'); } };
     cardBtn.onclick = () => {
       if (!currentFate) return;
       const cvs = document.getElementById('roulette-canvas');
       const ctx = cvs.getContext('2d');
       cvs.width = cvs.height = 1080;
-
       const isFire = STATE.prefs.theme === 'firelink';
       ctx.fillStyle = isFire ? '#14110f' : '#08070b';
       ctx.fillRect(0, 0, 1080, 1080);
-
       ctx.strokeStyle = isFire ? '#d97706' : '#a82333';
       ctx.lineWidth = 8;
       ctx.strokeRect(40, 40, 1000, 1000);
-
       ctx.textAlign = 'center';
       ctx.fillStyle = isFire ? '#cba358' : '#cbd5e1';
-      ctx.font = '700 56px Cinzel, serif';
+      ctx.font = '700 52px Cinzel, serif';
       ctx.fillText('THE ASHEN ARCHIVE CHALLENGE', 540, 150);
-
-      const fields = [
-        ['WEAPON RESTRICTION', currentFate.w],
-        ['ARMOR / SHELL PROTOCOL', currentFate.a],
-        ['SACRED VOW / PENANCE', currentFate.r]
-      ];
-
-      fields.forEach(([title, val], idx) => {
-        ctx.fillStyle = '#7c8594';
-        ctx.font = '600 28px Inter, sans-serif';
-        ctx.fillText(title, 540, 330 + idx * 230);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '500 42px Cinzel, serif';
-        ctx.fillText(val, 540, 400 + idx * 230, 900);
+      [['WEAPON', currentFate.w], ['ARMOR', currentFate.a], ['VOW', currentFate.r]].forEach(([t, v], idx) => {
+        ctx.fillStyle = '#7c8594'; ctx.font = '600 28px Inter, sans-serif'; ctx.fillText(t, 540, 330 + idx * 230);
+        ctx.fillStyle = '#fff'; ctx.font = '500 42px Cinzel, serif'; ctx.fillText(v, 540, 400 + idx * 230, 900);
       });
-
-      const a = document.createElement('a');
-      a.download = 'ashen-challenge.png';
-      a.href = cvs.toDataURL();
-      a.click();
+      const a = document.createElement('a'); a.download = 'ashen-challenge.png'; a.href = cvs.toDataURL(); a.click();
     };
   },
 
   /* --------------------------------------------------------------------------
-     5.4 DEATH COUNTER & VICTORY LOG
+     5.4 DEATH COUNTER & CINEMATIC BANNERS
      -------------------------------------------------------------------------- */
   initDeathModule() {
     const sel = document.getElementById('death-boss-select');
@@ -2984,30 +2856,24 @@ const App = {
       STATE.deaths[boss] = (STATE.deaths[boss] || 0) + 1;
       STATE.save('deaths');
       this.updateDeathDisplay();
-      if (navigator.vibrate) navigator.vibrate(35);
+      CineBanner.show('YOU DIED', 'died');
       const num = document.getElementById('death-display');
-      num.classList.remove('pop');
-      void num.offsetWidth;
-      num.classList.add('pop');
+      num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
       this.refreshDashboardStats();
     };
 
     document.getElementById('death-minus-btn').onclick = () => {
       const boss = sel.value;
-      if (STATE.deaths[boss] > 0) {
-        STATE.deaths[boss]--;
-        STATE.save('deaths');
-        this.updateDeathDisplay();
-        this.refreshDashboardStats();
-      }
+      if (STATE.deaths[boss] > 0) { STATE.deaths[boss]--; STATE.save('deaths'); this.updateDeathDisplay(); this.refreshDashboardStats(); }
+    };
+
+    document.getElementById('boss-slain-check').onchange = (e) => {
+      if (e.target.checked) CineBanner.show('GREAT ENEMY FELLED', 'slain');
     };
 
     document.getElementById('btn-save-boss-note').onclick = () => {
       const boss = sel.value;
-      STATE.bossNotes[boss] = {
-        slain: document.getElementById('boss-slain-check').checked,
-        note: document.getElementById('boss-victory-note').value.trim()
-      };
+      STATE.bossNotes[boss] = { slain: document.getElementById('boss-slain-check').checked, note: document.getElementById('boss-victory-note').value.trim() };
       STATE.save('bossNotes');
       alert('Boss victory log saved!');
     };
@@ -3018,9 +2884,7 @@ const App = {
     document.getElementById('death-game-tag').textContent = `${game} · Active Campaign`;
     const bossList = DATA.bosses[game] || [];
     const sel = document.getElementById('death-boss-select');
-    sel.innerHTML = bossList.length
-      ? bossList.map(b => `<option value="${b.name}">${b.name} (${b.dlc ? 'DLC' : 'Base'})</option>`).join('')
-      : '<option value="Custom Boss">Custom Boss</option>';
+    sel.innerHTML = bossList.length ? bossList.map(b => `<option value="${b.name}">${b.name} (${b.dlc ? 'DLC' : 'Base'})</option>`).join('') : '<option value="Custom Boss">Custom Boss</option>';
     this.updateDeathDisplay();
   },
 
@@ -3028,36 +2892,23 @@ const App = {
     const game = DATA.games.find(g => g.id === STATE.prefs.game)?.name || 'Elden Ring';
     const bossName = document.getElementById('death-boss-select').value;
     const bossObj = (DATA.bosses[game] || []).find(b => b.name === bossName);
-
     const wkBox = document.getElementById('death-boss-weakness');
-    if (bossObj && bossObj.weak) {
-      wkBox.innerHTML = `
-        ${bossObj.weak.map(w => `<span class="wk-tag wk-weak">Weak: ${w}</span>`).join('')}
-        ${(bossObj.res || []).map(r => `<span class="wk-tag wk-res">Resists: ${r}</span>`).join('')}
-      `;
-    } else {
-      wkBox.innerHTML = '';
-    }
-
+    wkBox.innerHTML = (bossObj && bossObj.weak) ? `${bossObj.weak.map(w => `<span class="wk-tag wk-weak">Weak: ${w}</span>`).join('')}${(bossObj.res || []).map(r => `<span class="wk-tag wk-res">Resists: ${r}</span>`).join('')}` : '';
     const log = STATE.bossNotes[bossName] || { slain: false, note: '' };
     document.getElementById('boss-slain-check').checked = !!log.slain;
     document.getElementById('boss-victory-note').value = log.note || '';
-
-    const count = STATE.deaths[bossName] || 0;
-    document.getElementById('death-display').textContent = count;
-    const total = Object.values(STATE.deaths).reduce((a, b) => a + b, 0);
-    document.getElementById('death-total-text').textContent = `Total boss deaths recorded across all records: ${total}`;
+    document.getElementById('death-display').textContent = STATE.deaths[bossName] || 0;
+    document.getElementById('death-total-text').textContent = `Total boss deaths recorded: ${Object.values(STATE.deaths).reduce((a, b) => a + b, 0)}`;
   },
 
   /* --------------------------------------------------------------------------
-     5.5 PLATINUM & COMPLETION TRACKER
+     5.5 PLATINUM & NG+ READINESS (MERGED FOR CLEANER UI)
      -------------------------------------------------------------------------- */
   initPlatModule() {
     document.getElementById('plat-reset-btn').onclick = () => {
-      if (confirm('Reset completion checklist for the currently active game?')) {
+      if (confirm('Reset trophy checklist for the active game?')) {
         const game = STATE.prefs.game;
-        const trophies = DATA.trophies[game] || [];
-        trophies.forEach(t => delete STATE.trophies[t.id]);
+        (DATA.trophies[game] || []).forEach(t => delete STATE.trophies[t.id]);
         STATE.save('trophies');
         this.renderPlatView();
         this.refreshDashboardStats();
@@ -3068,43 +2919,35 @@ const App = {
   renderPlatView() {
     const gameId = STATE.prefs.game;
     const gameName = DATA.games.find(g => g.id === gameId)?.name || 'Elden Ring';
-    document.getElementById('plat-game-tag').textContent = `${gameName} · Master Trophy & Milestone Archive`;
+    document.getElementById('plat-game-tag').textContent = `${gameName} · Milestones & Journey 2`;
 
     const list = DATA.trophies[gameId] || [];
     const container = document.getElementById('plat-trophy-list');
-
     if (!list.length) {
       container.innerHTML = '<p style="color:var(--mute)">No milestones cataloged yet for this entry.</p>';
-      document.getElementById('plat-progress-title').textContent = 'Progress: 0%';
-      return;
+      document.getElementById('plat-progress-title').textContent = 'Trophies: 0%';
+    } else {
+      const doneCount = list.filter(t => STATE.trophies[t.id]).length;
+      document.getElementById('plat-progress-title').textContent = `Trophies: ${Math.round((doneCount / list.length) * 100)}% (${doneCount}/${list.length})`;
+      container.innerHTML = list.map(t => `<label class="step-item"><input type="checkbox" data-tid="${t.id}" ${STATE.trophies[t.id] ? 'checked' : ''}><div><b>${t.name}</b><p style="font-size:.8rem;color:var(--mute);margin-top:2px">${t.desc}</p></div></label>`).join('');
+      container.querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.onchange = () => { STATE.trophies[cb.dataset.tid] = cb.checked; STATE.save('trophies'); this.renderPlatView(); this.refreshDashboardStats(); };
+      });
     }
 
-    const doneCount = list.filter(t => STATE.trophies[t.id]).length;
-    const pct = Math.round((doneCount / list.length) * 100);
-    document.getElementById('plat-progress-title').textContent = `Completion: ${pct}% (${doneCount}/${list.length})`;
-
-    container.innerHTML = list.map(t => `
-      <label class="step-item">
-        <input type="checkbox" data-tid="${t.id}" ${STATE.trophies[t.id] ? 'checked' : ''}>
-        <div>
-          <b>${t.name}</b>
-          <p style="font-size:.8rem;color:var(--mute);margin-top:2px">${t.desc}</p>
-        </div>
-      </label>
-    `).join('');
-
-    container.querySelectorAll('input[type=checkbox]').forEach(cb => {
-      cb.onchange = () => {
-        STATE.trophies[cb.dataset.tid] = cb.checked;
-        STATE.save('trophies');
-        this.renderPlatView();
-        this.refreshDashboardStats();
-      };
+    // NG+ Readiness section
+    const ngItems = DATA.ngPlusChecklist[gameId] || DATA.ngPlusChecklist.default;
+    const ngDone = ngItems.filter((_, i) => STATE.ngChecks[`${gameId}_${i}`]).length;
+    document.getElementById('ng-progress-title').textContent = `NG+ Readiness: ${Math.round((ngDone / ngItems.length) * 100)}% (${ngDone}/${ngItems.length})`;
+    const ngBox = document.getElementById('ng-checklist-box');
+    ngBox.innerHTML = ngItems.map((text, idx) => `<label class="step-item"><input type="checkbox" data-ngkey="${gameId}_${idx}" ${STATE.ngChecks[`${gameId}_${idx}`] ? 'checked' : ''}><span>${text}</span></label>`).join('');
+    ngBox.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.onchange = () => { STATE.ngChecks[cb.dataset.ngkey] = cb.checked; STATE.save('ngChecks'); this.renderPlatView(); };
     });
   },
 
   /* --------------------------------------------------------------------------
-     5.6 GRAND ARCHIVE & IN-GAME LORE WITH IMAGES & WEAKNESSES
+     5.6 WIKI (Armaments & Bosses)
      -------------------------------------------------------------------------- */
   renderWikiView(mode) {
     const gameName = DATA.games.find(g => g.id === STATE.prefs.game)?.name || 'Elden Ring';
@@ -3112,49 +2955,28 @@ const App = {
     document.getElementById('wiki-game-tag').textContent = `${gameName} · The Grand Archive`;
     document.getElementById('wiki-detail-card').style.display = 'none';
 
-    const items = mode === 'weapon'
-      ? DATA.weapons.filter(w => w.game === gameName)
-      : (DATA.bosses[gameName] || []).map(b => ({ ...b, type: b.dlc ? 'DLC' : 'Base Game' }));
+    const items = mode === 'weapon' ? DATA.weapons.filter(w => w.game === gameName) : (DATA.bosses[gameName] || []).map(b => ({ ...b, type: b.dlc ? 'DLC' : 'Base Game' }));
+    const categories = ['All', ...new Set(items.map(i => i.type))];
+    if (!categories.includes(this.activeWikiFilter)) this.activeWikiFilter = 'All';
 
     const filterBox = document.getElementById('wiki-filter-chips');
-    const categories = ['All', ...new Set(items.map(i => i.type))];
-
-    filterBox.innerHTML = categories.map(c => `
-      <button class="chip ${c === this.activeWikiFilter ? 'on' : ''}" data-cat="${c}">${c}</button>
-    `).join('');
-
-    filterBox.querySelectorAll('.chip').forEach(btn => {
-      btn.onclick = () => {
-        this.activeWikiFilter = btn.dataset.cat;
-        this.renderWikiView(mode);
-      };
-    });
+    filterBox.innerHTML = categories.map(c => `<button class="chip ${c === this.activeWikiFilter ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('');
+    filterBox.querySelectorAll('.chip').forEach(btn => btn.onclick = () => { this.activeWikiFilter = btn.dataset.cat; this.renderWikiView(mode); });
 
     const searchInput = document.getElementById('wiki-search-input');
     const q = searchInput.value.toLowerCase().trim();
-
-    const filtered = items.filter(i => {
-      const matchCat = this.activeWikiFilter === 'All' || i.type === this.activeWikiFilter;
-      const matchSearch = i.name.toLowerCase().includes(q);
-      return matchCat && matchSearch;
-    });
+    const filtered = items.filter(i => (this.activeWikiFilter === 'All' || i.type === this.activeWikiFilter) && i.name.toLowerCase().includes(q));
 
     const listContainer = document.getElementById('wiki-items-list');
     listContainer.innerHTML = filtered.length ? filtered.map(it => `
       <div class="tile" data-name="${it.name}">
-        <img src="${it.img || 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=120&auto=format&fit=crop&q=80'}" class="thumb-img" alt="${it.name}" onerror="this.src='https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=120&auto=format&fit=crop&q=80'">
-        <div style="flex:1">
-          <b>${it.name}</b>
-          <p style="font-size:.78rem;color:var(--mute)">${it.type} ${it.weight ? '· Wt ' + it.weight : ''}</p>
-        </div>
+        <img src="${it.img || DATA.defaultAvatars[0]}" class="thumb-img" alt="${it.name}" onerror="this.src='${DATA.defaultAvatars[0]}'">
+        <div style="flex:1"><b>${it.name}</b><p style="font-size:.78rem;color:var(--mute)">${it.type} ${it.weight ? '· Wt ' + it.weight : ''}</p></div>
         <i data-lucide="chevron-right" style="color:var(--mute)"></i>
       </div>
     `).join('') : '<p style="color:var(--mute)">No records match your query.</p>';
 
-    listContainer.querySelectorAll('.tile').forEach(btn => {
-      btn.onclick = () => this.selectWikiDetail(btn.dataset.name, mode);
-    });
-
+    listContainer.querySelectorAll('.tile').forEach(btn => btn.onclick = () => this.selectWikiDetail(btn.dataset.name, mode));
     searchInput.oninput = () => this.renderWikiView(mode);
     safeIcons();
   },
@@ -3162,154 +2984,87 @@ const App = {
   selectWikiDetail(itemName, mode) {
     const card = document.getElementById('wiki-detail-card');
     card.style.display = 'block';
-
     if (mode === 'weapon') {
       const w = DATA.weapons.find(x => x.name === itemName);
       if (!w) return;
       card.innerHTML = `
-        <img src="${w.img || 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop&q=80'}" class="hero-banner-img" alt="${w.name}" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&auto=format&fit=crop&q=80'">
+        <img src="${w.img || DATA.defaultAvatars[1]}" class="hero-banner-img" alt="${w.name}">
         <h2>${w.name}</h2>
-        <p style="color:var(--mute);margin:4px 0 14px">${w.game} · ${w.type} (${w.dlc ? 'DLC / Special' : 'Base Game'})</p>
+        <p style="color:var(--mute);margin:4px 0 14px">${w.game} · ${w.type} (${w.dlc ? 'DLC' : 'Base Game'})</p>
         ${w.lore ? `<div class="lore-box">"${w.lore}"</div>` : ''}
-        <div class="row"><span>Primary Scaling / Nature</span><b>${w.scale} (Grade ${w.scaleGrade})</b></div>
-        <div class="row"><span>Weight / Burden</span><b>${w.weight}</b></div>
-        <div class="row"><span>Base Physical / Impact</span><b>${w.baseP || 0}</b></div>
-        <div class="row"><span>Base Magic / Ergo / Elemental</span><b>${w.baseM || w.baseF || 0}</b></div>
+        <div class="row"><span>Primary Scaling</span><b>${w.scale} (Grade ${w.scaleGrade})</b></div>
+        <div class="row"><span>Weight</span><b>${w.weight}</b></div>
+        <div class="row"><span>Base Physical</span><b>${w.baseP || 0}</b></div>
+        <div class="row"><span>Base Magic / Elemental</span><b>${w.baseM || w.baseF || 0}</b></div>
       `;
     } else {
       const gameName = DATA.games.find(g => g.id === STATE.prefs.game)?.name || 'Elden Ring';
       const b = (DATA.bosses[gameName] || []).find(x => x.name === itemName);
       if (!b) return;
       card.innerHTML = `
-        <img src="${b.img || 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&auto=format&fit=crop&q=80'}" class="hero-banner-img" alt="${b.name}" onerror="this.src='https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&auto=format&fit=crop&q=80'">
+        <img src="${b.img || DATA.defaultAvatars[2]}" class="hero-banner-img" alt="${b.name}">
         <h2>${b.name}</h2>
         <p style="color:var(--mute);margin:4px 0 12px">${b.desc}</p>
-        <div style="margin-bottom:14px">
-          ${(b.weak || []).map(w => `<span class="wk-tag wk-weak">Weakness: ${w}</span>`).join('')}
-          ${(b.res || []).map(r => `<span class="wk-tag wk-res">Resists: ${r}</span>`).join('')}
-        </div>
-        <div class="row"><span>Encounter Location</span><b>${b.area}</b></div>
-        <div class="row"><span>Expansion / Category</span><b>${b.dlc ? 'DLC / Expansion' : 'Base Game'}</b></div>
+        <div style="margin-bottom:14px">${(b.weak || []).map(w => `<span class="wk-tag wk-weak">Weakness: ${w}</span>`).join('')}${(b.res || []).map(r => `<span class="wk-tag wk-res">Resists: ${r}</span>`).join('')}</div>
+        <div class="row"><span>Location</span><b>${b.area}</b></div>
+        <div class="row"><span>Category</span><b>${b.dlc ? 'DLC' : 'Base Game'}</b></div>
       `;
     }
     card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   },
 
   /* --------------------------------------------------------------------------
-     5.7 FAIL-SAFE QUESTLINES (Filtered by Active Game or All)
+     5.7 QUESTS, CHRONICLES, MAPS, JOURNAL, SPEEDRUN
      -------------------------------------------------------------------------- */
-  initQuestModule() {
-    this.renderQuestView();
-  },
-
+  initQuestModule() { this.renderQuestView(); },
   renderQuestView() {
     const gameName = DATA.games.find(g => g.id === STATE.prefs.game)?.name || 'Elden Ring';
     const list = this.questScopeAll ? DATA.quests : DATA.quests.filter(q => q.game === gameName);
     const box = document.getElementById('quest-entries-box');
-
-    if (!list.length) {
-      box.innerHTML = `<div class="card"><p style="color:var(--mute)">No fail-safe questlines cataloged for <b>${gameName}</b> yet. Click "Showing: Active Game" above to view all realms.</p></div>`;
-      return;
-    }
-
+    if (!list.length) { box.innerHTML = `<div class="card"><p style="color:var(--mute)">No fail-safe questlines cataloged for <b>${gameName}</b> yet.</p></div>`; return; }
     box.innerHTML = list.map(q => `
       <div class="card">
-        <h3>${q.title}</h3>
-        <p style="font-size:.78rem;color:var(--mute);margin-bottom:12px">${q.game}</p>
-        ${q.steps.map((step, sIdx) => {
-          const stepKey = `${q.id}_${sIdx}`;
-          const isDone = !!STATE.quests[stepKey];
-          return `
-            <label class="step-item">
-              <input type="checkbox" data-qkey="${stepKey}" ${isDone ? 'checked' : ''}>
-              <div>
-                <span>${step.text}</span>
-                ${step.pnr ? '<span class="pnr-badge">POINT OF NO RETURN</span>' : ''}
-                ${step.warn ? `<div class="pnr-warn">${step.warn}</div>` : ''}
-              </div>
-            </label>
-          `;
-        }).join('')}
+        <h3>${q.title}</h3><p style="font-size:.78rem;color:var(--mute);margin-bottom:12px">${q.game}</p>
+        ${q.steps.map((s, i) => `<label class="step-item"><input type="checkbox" data-qkey="${q.id}_${i}" ${STATE.quests[`${q.id}_${i}`] ? 'checked' : ''}><div><span>${s.text}</span>${s.pnr ? '<span class="pnr-badge">POINT OF NO RETURN</span>' : ''}${s.warn ? `<div class="pnr-warn">${s.warn}</div>` : ''}</div></label>`).join('')}
       </div>
     `).join('');
-
-    box.querySelectorAll('input[type=checkbox]').forEach(cb => {
-      cb.onchange = () => {
-        STATE.quests[cb.dataset.qkey] = cb.checked;
-        STATE.save('quests');
-        this.refreshDashboardStats();
-      };
-    });
+    box.querySelectorAll('input[type=checkbox]').forEach(cb => cb.onchange = () => { STATE.quests[cb.dataset.qkey] = cb.checked; STATE.save('quests'); this.refreshDashboardStats(); });
   },
 
-  /* --------------------------------------------------------------------------
-     5.8 WORLD CHRONICLES (Filtered by Active Game or All)
-     -------------------------------------------------------------------------- */
   renderChronicles() {
     const gameName = DATA.games.find(g => g.id === STATE.prefs.game)?.name || 'Elden Ring';
     const entries = Object.entries(DATA.chronicles).filter(([g]) => this.chronicleScopeAll || g === gameName);
-    const container = document.getElementById('chronicles-container');
-    container.innerHTML = entries.map(([gName, summary]) => `
-      <div class="card">
-        <h3 style="color:var(--gold);margin-bottom:6px">${gName}</h3>
-        <p style="color:#d1d5db;line-height:1.7;font-size:.92rem">${summary}</p>
-      </div>
-    `).join('');
+    document.getElementById('chronicles-container').innerHTML = entries.map(([gName, sum]) => `<div class="card"><h3 style="color:var(--gold);margin-bottom:6px">${gName}</h3><p style="color:#d1d5db;line-height:1.7;font-size:.92rem">${sum}</p></div>`).join('');
   },
 
-  /* --------------------------------------------------------------------------
-     5.9 INTERACTIVE MAPS MODULE
-     -------------------------------------------------------------------------- */
   initMapsModule() {
     const sel = document.getElementById('map-realm-select');
-    sel.innerHTML = Object.entries(DATA.maps).map(([k, m]) => `
-      <option value="${k}" ${k === STATE.prefs.game ? 'selected' : ''}>${m.name}</option>
-    `).join('');
-
+    sel.innerHTML = Object.entries(DATA.maps).map(([k, m]) => `<option value="${k}" ${k === STATE.prefs.game ? 'selected' : ''}>${m.name}</option>`).join('');
     const loadMap = (key) => {
       const item = DATA.maps[key] || DATA.maps.er;
       document.getElementById('map-frame').src = item.url;
       document.getElementById('map-external-link').href = item.url;
     };
-
     sel.onchange = () => loadMap(sel.value);
     loadMap(STATE.prefs.game);
   },
 
-  /* --------------------------------------------------------------------------
-     5.10 SCRAWLED JOURNAL & FLOOR MESSAGES MODULE
-     -------------------------------------------------------------------------- */
   initJournalModule() {
-    const realmSel = document.getElementById('journal-realm');
-    realmSel.innerHTML = DATA.games.map(g => `<option value="${g.name}" ${g.id === STATE.prefs.game ? 'selected' : ''}>${g.name}</option>`).join('');
-
+    document.getElementById('journal-realm').innerHTML = DATA.games.map(g => `<option value="${g.name}" ${g.id === STATE.prefs.game ? 'selected' : ''}>${g.name}</option>`).join('');
     document.getElementById('btn-save-journal').onclick = () => {
       const text = document.getElementById('journal-text').value.trim();
-      const cat = document.getElementById('journal-category').value;
-      const realm = document.getElementById('journal-realm').value;
-      const loc = document.getElementById('journal-location').value.trim() || 'Undisclosed Area';
-
-      if (!text) {
-        alert('Please inscribe a message before carving.');
-        return;
-      }
-
-      const note = {
-        id: 'msg_' + Date.now(),
-        cat,
-        realm,
-        loc,
-        text,
-        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-      };
-
-      STATE.journal.unshift(note);
+      if (!text) { alert('Please inscribe a message.'); return; }
+      STATE.journal.unshift({
+        id: 'msg_' + Date.now(), cat: document.getElementById('journal-category').value,
+        realm: document.getElementById('journal-realm').value,
+        loc: document.getElementById('journal-location').value.trim() || 'Undisclosed Area',
+        text, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      });
       STATE.save('journal');
       document.getElementById('journal-text').value = '';
       document.getElementById('journal-location').value = '';
       this.renderJournalList();
     };
-
     document.getElementById('journal-filter').onchange = () => this.renderJournalList();
     this.renderJournalList();
   },
@@ -3318,107 +3073,62 @@ const App = {
     const box = document.getElementById('journal-list-box');
     const filter = document.getElementById('journal-filter').value;
     const notes = STATE.journal.filter(n => filter === 'All' || n.cat === filter);
-
-    if (!notes.length) {
-      box.innerHTML = '<p style="color:var(--mute);text-align:center;padding:24px 0">No floor inscriptions found. Carve your first soapstone guidance above.</p>';
-      return;
-    }
-
-    const catBadges = {
-      'Tactics': 'style="background:#8b1522;color:#ffd7d7"',
-      'Illusory Wall': 'style="background:#2e5a2e;color:#d1fae5"',
-      'Locked Gate': 'style="background:#7c6820;color:#fef3c7"',
-      'Secret Treasure': 'style="background:#1d4ed8;color:#dbeafe"',
-      'Lore Observation': 'style="background:#4b5563;color:#f3f4f6"'
-    };
-
+    if (!notes.length) { box.innerHTML = '<p style="color:var(--mute);text-align:center;padding:24px 0">No floor inscriptions found.</p>'; return; }
     box.innerHTML = notes.map(n => `
-      <div class="card" style="margin-top:0;position:relative;border-left:3px solid var(--gold)">
+      <div class="card" style="margin-top:0;border-inline-start:3px solid var(--gold)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <div>
-            <span class="pnr-badge" ${catBadges[n.cat] || ''}>${n.cat}</span>
-            <b style="margin-left:8px;font-size:.85rem;color:var(--gold)">${n.realm} · ${n.loc}</b>
-          </div>
-          <button class="ib" style="width:28px;height:28px" onclick="App.deleteJournalNote('${n.id}')" title="Wipe Inscription"><i data-lucide="trash-2" style="width:14px;height:14px"></i></button>
+          <div><span class="pnr-badge" style="background:var(--accent2)">${n.cat}</span><b style="margin-inline-start:8px;font-size:.85rem;color:var(--gold)">${n.realm} · ${n.loc}</b></div>
+          <button class="ib" style="width:28px;height:28px" onclick="App.deleteJournalNote('${n.id}')"><i data-lucide="trash-2" style="width:14px;height:14px"></i></button>
         </div>
-        <p style="font-family:Cinzel,serif;font-size:.95rem;color:#f3f4f6;line-height:1.6">"${n.text}"</p>
-        <div style="font-size:.72rem;color:var(--mute);margin-top:8px">Carved on ${n.date}</div>
+        <p style="font-family:var(--font-head);font-size:.95rem;color:#f3f4f6;line-height:1.6">"${n.text}"</p>
+        <div style="font-size:.72rem;color:var(--mute);margin-top:8px">${n.date}</div>
       </div>
     `).join('');
     safeIcons();
   },
 
   deleteJournalNote(id) {
-    if (confirm('Wipe this soapstone inscription permanently?')) {
-      STATE.journal = STATE.journal.filter(n => n.id !== id);
-      STATE.save('journal');
-      this.renderJournalList();
-    }
+    if (confirm('Delete this inscription?')) { STATE.journal = STATE.journal.filter(n => n.id !== id); STATE.save('journal'); this.renderJournalList(); }
   },
 
-  /* --------------------------------------------------------------------------
-     5.11 SPEEDRUNNER SPLIT TIMER MODULE
-     -------------------------------------------------------------------------- */
   srState: { running: false, startTime: 0, elapsed: 0, timerId: null, splits: [], curIdx: 0 },
-
   formatMs(ms) {
     if (ms == null) return '--:--';
-    const totalSec = Math.floor(ms / 1000);
-    const hrs = Math.floor(totalSec / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    const tenths = Math.floor((ms % 1000) / 100);
-    return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+    const s = Math.floor(ms / 1000);
+    return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}.${Math.floor((ms % 1000) / 100)}`;
   },
 
   initSpeedrunModule() {
     const gameId = STATE.prefs.game;
     const gameName = DATA.games.find(g => g.id === gameId)?.name || 'Elden Ring';
     document.getElementById('sr-game-title').textContent = `${gameName} · Any% Glitchless Splits`;
-
-    const gameBosses = (DATA.bosses[gameName] || []).map(b => b.name);
-    const milestones = ['Character Creation / Intro', ...gameBosses, 'Final Boss / Ending Trigger'];
-
+    const milestones = ['Intro / Start', ...(DATA.bosses[gameName] || []).map(b => b.name), 'Ending Trigger'];
     this.srState.splits = milestones.map(name => ({ name, time: null }));
-    this.srState.curIdx = 0;
-    this.srState.elapsed = 0;
-    this.srState.running = false;
+    this.srState.curIdx = 0; this.srState.elapsed = 0; this.srState.running = false;
     clearInterval(this.srState.timerId);
     document.getElementById('sr-clock').textContent = '00:00:00.0';
     document.getElementById('sr-split-btn').disabled = true;
 
     const renderSplits = () => {
       const pbs = STATE.speedrun.pbs[gameId] || [];
-      const box = document.getElementById('sr-splits-list');
-      box.innerHTML = this.srState.splits.map((s, idx) => {
-        const pbTime = pbs[idx] || null;
+      document.getElementById('sr-splits-list').innerHTML = this.srState.splits.map((s, idx) => {
+        const pb = pbs[idx] || null;
         let diffHtml = '—';
-        if (s.time != null && pbTime != null) {
-          const diff = (s.time - pbTime) / 1000;
-          const sign = diff <= 0 ? '-' : '+';
-          const cls = diff <= 0 ? 'diff-ahead' : 'diff-behind';
-          diffHtml = `<span class="${cls}">${sign}${Math.abs(diff).toFixed(1)}s</span>`;
+        if (s.time != null && pb != null) {
+          const d = (s.time - pb) / 1000;
+          diffHtml = `<span class="${d <= 0 ? 'diff-ahead' : 'diff-behind'}">${d <= 0 ? '-' : '+'}${Math.abs(d).toFixed(1)}s</span>`;
         }
-        return `
-          <div class="split-row ${idx === this.srState.curIdx && this.srState.running ? 'active-split' : ''}">
-            <b>${s.name}</b>
-            <span>${this.formatMs(s.time)}</span>
-            <span style="color:var(--mute)">${this.formatMs(pbTime)}</span>
-            <span>${diffHtml}</span>
-          </div>
-        `;
+        return `<div class="split-row ${idx === this.srState.curIdx && this.srState.running ? 'active-split' : ''}"><b>${s.name}</b><span>${this.formatMs(s.time)}</span><span style="color:var(--mute)">${this.formatMs(pb)}</span><span>${diffHtml}</span></div>`;
       }).join('');
     };
 
     document.getElementById('sr-start-btn').onclick = () => {
       if (this.srState.running) {
-        this.srState.running = false;
-        clearInterval(this.srState.timerId);
+        this.srState.running = false; clearInterval(this.srState.timerId);
         document.getElementById('sr-start-btn').innerHTML = '<i data-lucide="play"></i>Resume';
         document.getElementById('sr-split-btn').disabled = true;
       } else {
-        this.srState.running = true;
-        this.srState.startTime = Date.now() - this.srState.elapsed;
+        this.srState.running = true; this.srState.startTime = Date.now() - this.srState.elapsed;
         document.getElementById('sr-start-btn').innerHTML = '<i data-lucide="pause"></i>Pause';
         document.getElementById('sr-split-btn').disabled = false;
         this.srState.timerId = setInterval(() => {
@@ -3426,279 +3136,46 @@ const App = {
           document.getElementById('sr-clock').textContent = this.formatMs(this.srState.elapsed);
         }, 100);
       }
-      renderSplits();
-      safeIcons();
+      renderSplits(); safeIcons();
     };
-
     document.getElementById('sr-split-btn').onclick = () => {
       if (!this.srState.running || this.srState.curIdx >= this.srState.splits.length) return;
-      this.srState.splits[this.srState.curIdx].time = this.srState.elapsed;
-      this.srState.curIdx++;
+      this.srState.splits[this.srState.curIdx++].time = this.srState.elapsed;
       if (this.srState.curIdx >= this.srState.splits.length) {
-        this.srState.running = false;
-        clearInterval(this.srState.timerId);
+        this.srState.running = false; clearInterval(this.srState.timerId);
         document.getElementById('sr-split-btn').disabled = true;
         document.getElementById('sr-start-btn').innerHTML = '<i data-lucide="play"></i>Finished';
       }
-      renderSplits();
-      safeIcons();
+      renderSplits(); safeIcons();
     };
-
     document.getElementById('sr-reset-btn').onclick = () => this.initSpeedrunModule();
-
     document.getElementById('sr-save-pb-btn').onclick = () => {
       const times = this.srState.splits.map(s => s.time);
-      if (times.every(t => t === null)) { alert('Complete at least one split before saving PB.'); return; }
-      STATE.speedrun.pbs[gameId] = times;
-      STATE.save('speedrun');
-      renderSplits();
-      alert('Personal Best (PB) splits saved!');
+      if (times.every(t => t === null)) { alert('Complete a split first.'); return; }
+      STATE.speedrun.pbs[gameId] = times; STATE.save('speedrun'); renderSplits(); alert('PB saved!');
     };
-
     renderSplits();
-  },
-
-  /* --------------------------------------------------------------------------
-     5.12 LORE NEXUS WEB MODULE
-     -------------------------------------------------------------------------- */
-  initNexusModule() {
-    const box = document.getElementById('nexus-web-box');
-    const svg = document.getElementById('nexus-lines');
-    box.querySelectorAll('.nexus-node').forEach(n => n.remove());
-
-    let linesHtml = '';
-    DATA.nexus.forEach(node => {
-      node.links.forEach(targetId => {
-        const target = DATA.nexus.find(x => x.id === targetId);
-        if (target) {
-          linesHtml += `<line x1="${node.x}%" y1="${node.y}%" x2="${target.x}%" y2="${target.y}%" stroke="rgba(203,163,88,0.35)" stroke-width="2" stroke-dasharray="4 4" />`;
-        }
-      });
-
-      const btn = document.createElement('button');
-      btn.className = 'nexus-node';
-      btn.style.left = node.x + '%';
-      btn.style.top = node.y + '%';
-      btn.textContent = node.name;
-      btn.onclick = () => {
-        box.querySelectorAll('.nexus-node').forEach(b => b.classList.remove('sel'));
-        btn.classList.add('sel');
-        document.getElementById('nexus-node-title').textContent = node.name;
-        document.getElementById('nexus-node-desc').textContent = node.desc;
-        const linkedNames = node.links.map(lid => DATA.nexus.find(x => x.id === lid)?.name).filter(Boolean);
-        document.getElementById('nexus-node-links').innerHTML = linkedNames.map(n => `<span class="wk-tag wk-weak">Connected: ${n}</span>`).join('');
-      };
-      box.appendChild(btn);
-    });
-    svg.innerHTML = linesHtml;
-  },
-
-  /* --------------------------------------------------------------------------
-     5.13 SOAPSTONE MESSAGE GENERATOR MODULE
-     -------------------------------------------------------------------------- */
-  initSoapstoneModule() {
-    let appraisals = 999;
-    const tpl = document.getElementById('soap-template');
-    const w1 = document.getElementById('soap-word1');
-    const w2 = document.getElementById('soap-word2');
-    const live = document.getElementById('soap-live-text');
-
-    const updateMsg = () => {
-      const msg = tpl.value.replace('{0}', w1.value).replace('{1}', w2.value);
-      live.textContent = msg;
-    };
-
-    tpl.onchange = updateMsg;
-    w1.onchange = updateMsg;
-    w2.onchange = updateMsg;
-
-    document.getElementById('btn-appraise-soap').onclick = () => {
-      appraisals++;
-      document.getElementById('soap-appraisals').textContent = appraisals;
-    };
-
-    document.getElementById('btn-export-soap').onclick = () => {
-      const cvs = document.getElementById('soap-canvas');
-      const ctx = cvs.getContext('2d');
-      cvs.width = 1000;
-      cvs.height = 360;
-
-      ctx.fillStyle = '#0a080d';
-      ctx.fillRect(0, 0, 1000, 360);
-      ctx.strokeStyle = '#cba358';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(20, 20, 960, 320);
-
-      ctx.fillStyle = '#e9dcc3';
-      ctx.font = '700 42px Cinzel, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(live.textContent, 500, 175);
-
-      ctx.fillStyle = '#9a8c75';
-      ctx.font = '500 22px Inter, sans-serif';
-      ctx.fillText(`Appraisals: ${appraisals}   ·   THE ASHEN ARCHIVE`, 500, 265);
-
-      const a = document.createElement('a');
-      a.download = 'soapstone-message.png';
-      a.href = cvs.toDataURL();
-      a.click();
-    };
-  },
-
-  /* --------------------------------------------------------------------------
-     5.14 BOSS TIER LIST MAKER MODULE
-     -------------------------------------------------------------------------- */
-  initTierListModule() {
-    const tiers = [
-      { key: 'S', color: '#991b1b' },
-      { key: 'A', color: '#b45309' },
-      { key: 'B', color: '#a16207' },
-      { key: 'C', color: '#166534' },
-      { key: 'F', color: '#374151' }
-    ];
-
-    const allBosses = Object.values(DATA.bosses).flat().map(b => b.name);
-    const rankedSet = new Set(Object.values(STATE.tierlist).flat());
-    const unranked = allBosses.filter(name => !rankedSet.has(name));
-
-    const renderBoard = () => {
-      const board = document.getElementById('tier-board');
-      board.innerHTML = tiers.map(t => `
-        <div class="tier-row" data-tier="${t.key}">
-          <div class="tier-label" style="background:${t.color}">${t.key}</div>
-          <div class="tier-items" id="tier-items-${t.key}">
-            ${(STATE.tierlist[t.key] || []).map(bName => `<div class="tier-chip" draggable="true" data-boss="${bName}">${bName}</div>`).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      const pool = document.getElementById('tier-pool');
-      const curRanked = new Set(Object.values(STATE.tierlist).flat());
-      const curPool = allBosses.filter(n => !curRanked.has(n));
-      pool.innerHTML = curPool.map(bName => `<div class="tier-chip" draggable="true" data-boss="${bName}">${bName}</div>`).join('');
-
-      // Drag and Click cycling handlers
-      let draggedBoss = null;
-      document.querySelectorAll('.tier-chip').forEach(chip => {
-        chip.ondragstart = () => { draggedBoss = chip.dataset.boss; };
-        chip.onclick = () => {
-          const bName = chip.dataset.boss;
-          const order = ['S', 'A', 'B', 'C', 'F', null];
-          let curTier = null;
-          for (let k of ['S', 'A', 'B', 'C', 'F']) {
-            if ((STATE.tierlist[k] || []).includes(bName)) curTier = k;
-          }
-          const nextTier = order[(order.indexOf(curTier) + 1) % order.length];
-          for (let k of ['S', 'A', 'B', 'C', 'F']) {
-            STATE.tierlist[k] = (STATE.tierlist[k] || []).filter(x => x !== bName);
-          }
-          if (nextTier) STATE.tierlist[nextTier].push(bName);
-          STATE.save('tierlist');
-          renderBoard();
-        };
-      });
-
-      document.querySelectorAll('.tier-row').forEach(row => {
-        row.ondragover = (e) => e.preventDefault();
-        row.ondrop = () => {
-          if (!draggedBoss) return;
-          const targetTier = row.dataset.tier;
-          for (let k of ['S', 'A', 'B', 'C', 'F']) {
-            STATE.tierlist[k] = (STATE.tierlist[k] || []).filter(x => x !== draggedBoss);
-          }
-          STATE.tierlist[targetTier].push(draggedBoss);
-          STATE.save('tierlist');
-          renderBoard();
-        };
-      });
-    };
-
-    document.getElementById('btn-export-tierlist').onclick = () => {
-      const cvs = document.getElementById('tier-canvas');
-      const ctx = cvs.getContext('2d');
-      cvs.width = 1080;
-      cvs.height = 820;
-
-      ctx.fillStyle = '#08070b';
-      ctx.fillRect(0, 0, 1080, 820);
-      ctx.fillStyle = '#cba358';
-      ctx.font = '700 38px Cinzel, serif';
-      ctx.fillText('THE ASHEN ARCHIVE — BOSS TIER LIST', 40, 60);
-
-      tiers.forEach((t, i) => {
-        const y = 100 + i * 135;
-        ctx.fillStyle = t.color;
-        ctx.fillRect(40, y, 100, 115);
-        ctx.fillStyle = '#fff';
-        ctx.font = '700 48px Cinzel, serif';
-        ctx.fillText(t.key, 72, y + 74);
-
-        ctx.fillStyle = '#17131e';
-        ctx.fillRect(140, y, 900, 115);
-        ctx.fillStyle = '#e9dcc3';
-        ctx.font = '500 20px Inter, sans-serif';
-        const itemsText = (STATE.tierlist[t.key] || []).join('  ·  ') || '—';
-        ctx.fillText(itemsText, 165, y + 65, 850);
-      });
-
-      const a = document.createElement('a');
-      a.download = 'ashen-boss-tierlist.png';
-      a.href = cvs.toDataURL();
-      a.click();
-    };
-
-    renderBoard();
-  },
-
-  /* --------------------------------------------------------------------------
-     5.15 NG+ READINESS GUIDE VIEW
-     -------------------------------------------------------------------------- */
-  renderNgPlusView() {
-    const gameId = STATE.prefs.game;
-    const gameName = DATA.games.find(g => g.id === gameId)?.name || 'Elden Ring';
-    document.getElementById('ng-game-tag').textContent = `${gameName} · Pre-Journey 2 Preparation`;
-
-    const items = DATA.ngPlusChecklist[gameId] || DATA.ngPlusChecklist.default;
-    const box = document.getElementById('ng-checklist-box');
-
-    const doneCount = items.filter((_, i) => STATE.ngChecks[`${gameId}_${i}`]).length;
-    const pct = Math.round((doneCount / items.length) * 100);
-    document.getElementById('ng-progress-title').textContent = `Readiness: ${pct}% (${doneCount}/${items.length})`;
-
-    box.innerHTML = items.map((text, idx) => {
-      const key = `${gameId}_${idx}`;
-      return `
-        <label class="step-item">
-          <input type="checkbox" data-ngkey="${key}" ${STATE.ngChecks[key] ? 'checked' : ''}>
-          <span>${text}</span>
-        </label>
-      `;
-    }).join('');
-
-    box.querySelectorAll('input[type=checkbox]').forEach(cb => {
-      cb.onchange = () => {
-        STATE.ngChecks[cb.dataset.ngkey] = cb.checked;
-        STATE.save('ngChecks');
-        this.renderNgPlusView();
-      };
-    });
   }
 };
 
-window.addEventListener('DOMContentLoaded', () => App.init());
-
+/* ==========================================================================
+   6. ANDRE OF ASTORA 2.5D PIXEL EASTER EGG (NON-REPEATING 6-ZONE SPAWN)
+   ========================================================================== */
 const AndreEgg = {
-  el: null,
-  closeBtn: null,
-  clinkTimer: null,
-  spawnTimer: null,
-  hideTimer: null,
-  audioCtx: null,
+  el: null, closeBtn: null, tipEl: null, clinkTimer: null, spawnTimer: null, hideTimer: null, audioCtx: null,
+  lastZone: -1,
   dismissed: STORAGE.get('andre_dismissed', false),
+  quotes: [
+    'Prithee, be careful.',
+    'Neither of us want to see you go Hollow.',
+    'Don’t get yourself killed.',
+    'Let’s forge something worthy!'
+  ],
 
   init() {
     this.el = document.getElementById('andre-egg');
     this.closeBtn = document.getElementById('andre-close');
+    this.tipEl = document.getElementById('andre-tip');
     if (!this.el || this.dismissed) return;
 
     this.el.addEventListener('click', (e) => {
@@ -3706,15 +3183,6 @@ const AndreEgg = {
       App.navigate('wiki_weapon');
       this.hide();
     });
-
-    this.el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        App.navigate('wiki_weapon');
-        this.hide();
-      }
-    });
-
     this.closeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       this.dismissed = true;
@@ -3728,16 +3196,14 @@ const AndreEgg = {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) this.audioCtx = new AC();
       }
-      if (this.audioCtx && this.audioCtx.state === 'suspended') {
-        this.audioCtx.resume().catch(() => {});
-      }
+      if (this.audioCtx && this.audioCtx.state === 'suspended') this.audioCtx.resume().catch(() => {});
       window.removeEventListener('pointerdown', unlockAudio);
       window.removeEventListener('keydown', unlockAudio);
     };
     window.addEventListener('pointerdown', unlockAudio);
     window.addEventListener('keydown', unlockAudio);
 
-    this.spawnTimer = setTimeout(() => this.spawn(), 3500);
+    this.spawnTimer = setTimeout(() => this.spawn(), 3000);
   },
 
   playClink() {
@@ -3747,54 +3213,54 @@ const AndreEgg = {
       const osc1 = this.audioCtx.createOscillator();
       const osc2 = this.audioCtx.createOscillator();
       const gain = this.audioCtx.createGain();
-
       osc1.type = 'triangle';
-      osc1.frequency.setValueAtTime(1680 + Math.random() * 140, now);
-      osc1.frequency.exponentialRampToValueAtTime(1120, now + 0.16);
-
+      osc1.frequency.setValueAtTime(1720 + Math.random() * 140, now);
+      osc1.frequency.exponentialRampToValueAtTime(1140, now + 0.16);
       osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(3420 + Math.random() * 200, now);
-      osc2.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
-
+      osc2.frequency.setValueAtTime(3480 + Math.random() * 200, now);
+      osc2.frequency.exponentialRampToValueAtTime(2280, now + 0.12);
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.linearRampToValueAtTime(0.045, now + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-
-      osc1.connect(gain);
-      osc2.connect(gain);
-      gain.connect(this.audioCtx.destination);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + 0.24);
-      osc2.stop(now + 0.24);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      osc1.connect(gain); osc2.connect(gain); gain.connect(this.audioCtx.destination);
+      osc1.start(now); osc2.start(now); osc1.stop(now + 0.26); osc2.stop(now + 0.26);
     } catch {}
   },
 
   spawn() {
     if (this.dismissed) return;
-    const padX = 24;
-    const padY = 24;
-    const maxX = Math.max(padX, window.innerWidth - 120);
-    const maxY = Math.max(padY, window.innerHeight - 120);
-    const minX = window.innerWidth > 820 ? 290 : padX;
-    const left = Math.floor(minX + Math.random() * Math.max(10, maxX - minX));
-    const top = Math.floor(padY + Math.random() * Math.max(10, maxY - padY));
+    const isDesktop = window.innerWidth > 820;
+    const minX = isDesktop ? 295 : 20;
+    const maxX = Math.max(minX + 20, window.innerWidth - 130);
+    const midX = Math.floor((minX + maxX) / 2);
+    const maxY = Math.max(80, window.innerHeight - 130);
+    const midY = Math.floor(maxY / 2);
 
-    this.el.style.left = left + 'px';
-    this.el.style.top = top + 'px';
+    // 6 distinct safe zones so Andre never spawns in the same place twice in a row
+    const zones = [
+      [minX, 24], [maxX, 24],
+      [minX, midY], [maxX, midY],
+      [midX, maxY], [maxX, maxY]
+    ];
+    let z = Math.floor(Math.random() * zones.length);
+    if (z === this.lastZone) z = (z + 1) % zones.length;
+    this.lastZone = z;
+
+    const jitterX = Math.floor(Math.random() * 24 - 12);
+    const jitterY = Math.floor(Math.random() * 24 - 12);
+    this.el.style.left = Math.max(16, Math.min(maxX, zones[z][0] + jitterX)) + 'px';
+    this.el.style.top = Math.max(64, Math.min(maxY, zones[z][1] + jitterY)) + 'px';
+    this.tipEl.textContent = this.quotes[Math.floor(Math.random() * this.quotes.length)];
     this.el.classList.add('show');
 
     this.playClink();
     clearInterval(this.clinkTimer);
     this.clinkTimer = setInterval(() => {
-      if (this.el.classList.contains('show') && !document.hidden) {
-        this.playClink();
-      }
-    }, 900);
+      if (this.el.classList.contains('show') && !document.hidden) this.playClink();
+    }, 920);
 
     clearTimeout(this.hideTimer);
-    this.hideTimer = setTimeout(() => this.hide(), 9000);
+    this.hideTimer = setTimeout(() => this.hide(), 9500);
   },
 
   hide() {
@@ -3802,60 +3268,12 @@ const AndreEgg = {
     clearInterval(this.clinkTimer);
     clearTimeout(this.hideTimer);
     if (!this.dismissed) {
-      const nextDelay = 18000 + Math.random() * 20000;
-      this.spawnTimer = setTimeout(() => this.spawn(), nextDelay);
+      this.spawnTimer = setTimeout(() => this.spawn(), 16000 + Math.random() * 18000);
     }
   }
 };
 
-window.addEventListener('DOMContentLoaded', () => AndreEgg.init());
-
+window.addEventListener('DOMContentLoaded', () => { App.init(); AndreEgg.init(); });
 </script>
-
-<!-- Andre of Astora Pixel Easter Egg -->
-<div id="andre-egg" role="button" tabindex="0" aria-label="Andre of Astora — Go to Armaments & Lore">
-  <span id="andre-tip">Armaments &amp; Lore</span>
-  <button id="andre-close" type="button" title="Hide Andre" aria-label="Hide Andre">&times;</button>
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-    <rect x="7" y="29" width="18" height="2" fill="rgba(0,0,0,0.45)"/>
-    <rect x="10" y="21" width="9" height="7" fill="#2c2d19"/>
-    <rect x="11" y="20" width="7" height="2" fill="#3a3b22"/>
-    <rect x="10" y="27" width="4" height="2" fill="#1e1510"/>
-    <rect x="12" y="12" width="8" height="9" fill="#3d261a"/>
-    <rect x="13" y="13" width="6" height="6" fill="#4f3323"/>
-    <rect x="8" y="11" width="4" height="6" fill="#b37a54"/>
-    <rect x="9" y="11" width="3" height="3" fill="#c99068"/>
-    <rect x="20" y="11" width="4" height="6" fill="#b37a54"/>
-    <rect x="20" y="11" width="3" height="3" fill="#c99068"/>
-    <rect x="10" y="16" width="3" height="4" fill="#1c2229"/>
-    <rect x="20" y="16" width="3" height="4" fill="#1c2229"/>
-    <rect x="13" y="8" width="6" height="4" fill="#b37a54"/>
-    <rect x="14" y="9" width="1" height="1" fill="#261812"/>
-    <rect x="17" y="9" width="1" height="1" fill="#261812"/>
-    <rect x="11" y="4" width="10" height="4" fill="#9ea3a8"/>
-    <rect x="13" y="3" width="6" height="1" fill="#c2c6ca"/>
-    <rect x="10" y="6" width="3" height="3" fill="#7c8287"/>
-    <rect x="19" y="6" width="3" height="3" fill="#7c8287"/>
-    <rect x="11" y="10" width="10" height="3" fill="#aeb3b8"/>
-    <rect x="12" y="12" width="8" height="2" fill="#93999e"/>
-    <rect x="14" y="14" width="4" height="1" fill="#7c8287"/>
-    <rect x="13" y="25" width="10" height="2" fill="#15171a"/>
-    <rect x="14" y="27" width="8" height="2" fill="#0f1113"/>
-    <rect x="12" y="24" width="12" height="1" fill="#2f3338"/>
-    <rect x="11" y="23" width="15" height="1" fill="#9ca3af"/>
-    <rect x="17" y="22" width="4" height="1" fill="#f97316" id="andre-glow"/>
-    <rect x="18" y="22" width="2" height="1" fill="#fde047"/>
-    <g id="andre-hammer">
-      <rect x="6" y="18" width="12" height="1" fill="#6b4f3a"/>
-      <rect x="17" y="16" width="3" height="4" fill="#1f2328"/>
-      <rect x="17" y="16" width="3" height="1" fill="#4b5563"/>
-    </g>
-    <rect class="andre-spark" x="19" y="21" width="1" height="1" fill="#fde047" style="--dx:4px;--dy:-5px"/>
-    <rect class="andre-spark s2" x="17" y="21" width="1" height="1" fill="#f97316" style="--dx:-4px;--dy:-4px"/>
-    <rect class="andre-spark" x="21" y="22" width="1" height="1" fill="#fb923c" style="--dx:5px;--dy:-2px"/>
-    <rect class="andre-spark s2" x="15" y="22" width="1" height="1" fill="#fef08a" style="--dx:-3px;--dy:-5px"/>
-  </svg>
-</div>
-
 </body>
 </html>

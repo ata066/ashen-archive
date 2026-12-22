@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ashenarchive.com/</loc>
+    <loc>https://ata066.github.io/ashen-archive/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ashenarchive.com/elden-ring/bosses/malenia</loc>
+    <loc>https://ata066.github.io/ashen-archive/elden-ring-malenia.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

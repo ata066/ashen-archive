@@ -1,0 +1,1858 @@
+{
+  "id": "bb",
+  "name": "Bloodborne",
+  "title": "Good Hunter",
+  "theme": "bloodmoon",
+  "mapUrl": "https://bloodborne.wiki.fextralife.com/Maps",
+  "chronicle": "In the ancient, gothic metropolis of Yharnam, the Healing Church administered miraculous blood that cured all afflictions—at the cost of awakening an inner bestial scourge. As the Blood Moon descends, the cosmic lines between beast and Great One disintegrate.",
+  "classes": [
+    {
+      "name": "Milquetoast",
+      "lvl": 10,
+      "stats": [
+        11,
+        10,
+        12,
+        10,
+        9,
+        8
+      ]
+    },
+    {
+      "name": "Lone Survivor",
+      "lvl": 10,
+      "stats": [
+        14,
+        11,
+        11,
+        10,
+        7,
+        7
+      ]
+    },
+    {
+      "name": "Troubled Childhood",
+      "lvl": 10,
+      "stats": [
+        9,
+        14,
+        9,
+        13,
+        6,
+        9
+      ]
+    },
+    {
+      "name": "Violent Past",
+      "lvl": 10,
+      "stats": [
+        12,
+        11,
+        15,
+        9,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Professional",
+      "lvl": 10,
+      "stats": [
+        9,
+        12,
+        9,
+        15,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Military Veteran",
+      "lvl": 10,
+      "stats": [
+        10,
+        10,
+        14,
+        13,
+        7,
+        6
+      ]
+    },
+    {
+      "name": "Noble Scion",
+      "lvl": 10,
+      "stats": [
+        7,
+        8,
+        9,
+        13,
+        14,
+        9
+      ]
+    },
+    {
+      "name": "Cruel Fate",
+      "lvl": 10,
+      "stats": [
+        10,
+        12,
+        10,
+        9,
+        5,
+        14
+      ]
+    },
+    {
+      "name": "Waste of Skin",
+      "lvl": 4,
+      "stats": [
+        10,
+        9,
+        10,
+        9,
+        7,
+        9
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "name": "Cleric Beast",
+      "dlc": false,
+      "chalice": false,
+      "area": "Central Yharnam (Great Bridge)",
+      "weak": [
+        "Fire",
+        "Serrated"
+      ],
+      "res": [
+        "Arcane",
+        "Blood"
+      ],
+      "parryable": false,
+      "tip": "Shoot its head 2-3 times to trigger a visceral attack; stay behind its smaller right arm.",
+      "img": "images/bb/bosses/cleric-beast.jpg",
+      "desc": "A towering grotesque beast blocking the Great Bridge; optional first boss."
+    },
+    {
+      "name": "Father Gascoigne",
+      "dlc": false,
+      "chalice": false,
+      "area": "Tomb of Oedon",
+      "weak": [
+        "Fire",
+        "Serrated",
+        "Tiny Music Box",
+        "Parry"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": true,
+      "tip": "Use tombstones as cover in phase 1 and the Tiny Music Box up to twice before phase 2.",
+      "img": "images/bb/bosses/father-gascoigne.jpg",
+      "desc": "A foreign hunter consumed by beast blood and the madness of the hunt."
+    },
+    {
+      "name": "Blood-starved Beast",
+      "dlc": false,
+      "chalice": false,
+      "area": "Old Yharnam",
+      "weak": [
+        "Fire",
+        "Serrated",
+        "Pungent Blood Cocktail",
+        "Parry"
+      ],
+      "res": [
+        "Slow Poison"
+      ],
+      "parryable": true,
+      "tip": "Always dodge left (forward-left) past its claw swipes and carry Antidotes for phase 3.",
+      "img": "images/bb/bosses/blood-starved-beast.jpg",
+      "desc": "A skinless, poison-dripping beast lurking in the depths of Old Yharnam."
+    },
+    {
+      "name": "Vicar Amelia",
+      "dlc": false,
+      "chalice": false,
+      "area": "Cathedral Ward (Grand Cathedral)",
+      "weak": [
+        "Fire",
+        "Serrated",
+        "Numbing Mist"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": false,
+      "tip": "Throw Numbing Mist when she clasps her pendant to stop her from healing.",
+      "img": "images/bb/bosses/vicar-amelia.jpg",
+      "desc": "High-ranking member of the Healing Church transformed into a giant clerical beast."
+    },
+    {
+      "name": "The Witch of Hemwick",
+      "dlc": false,
+      "chalice": false,
+      "area": "Hemwick Charnel Lane",
+      "weak": [
+        "0 Insight (No Mad Ones)",
+        "Backstab"
+      ],
+      "res": [],
+      "parryable": false,
+      "tip": "Enter with 0 Insight so the dark stalkers do not spawn at all.",
+      "img": "images/bb/bosses/witch-of-hemwick.jpg",
+      "desc": "Two invisible witches who summon stalkers and drop the Rune Workshop Tool."
+    },
+    {
+      "name": "Shadow of Yharnam",
+      "dlc": false,
+      "chalice": false,
+      "area": "Forbidden Woods",
+      "weak": [
+        "Parry",
+        "Bolt",
+        "Shaman Bone Blade"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": true,
+      "tip": "Use the giant tombstone to split them up and eliminate the pure katana Shadow first.",
+      "img": "images/bb/bosses/shadow-of-yharnam.jpg",
+      "desc": "A trio of tall hooded figures acting as servants to Queen Yharnam."
+    },
+    {
+      "name": "Rom, the Vacuous Spider",
+      "dlc": false,
+      "chalice": false,
+      "area": "Byrgenwerth (Moonside Lake)",
+      "weak": [
+        "Bolt",
+        "Physical (Body)"
+      ],
+      "res": [
+        "Arcane",
+        "Fire"
+      ],
+      "parryable": false,
+      "tip": "Clear the small spiders first in phase 1, then sprint sideways when Rom raises its head for meteors.",
+      "img": "images/bb/bosses/rom.jpg",
+      "desc": "A kin Great One shielding Yharnam from the truth of the Blood Moon."
+    },
+    {
+      "name": "Darkbeast Paarl",
+      "dlc": false,
+      "chalice": false,
+      "area": "Hypogean Gaol / Yahar'gul",
+      "weak": [
+        "Fire",
+        "Arcane",
+        "Limb Breaks"
+      ],
+      "res": [
+        "Bolt"
+      ],
+      "parryable": false,
+      "tip": "Play unlocked and strike its legs to dispel its lightning aura and topple it.",
+      "img": "images/bb/bosses/darkbeast-paarl.jpg",
+      "desc": "An ancient skeletal beast crackling with volatile blue lightning."
+    },
+    {
+      "name": "Amygdala",
+      "dlc": false,
+      "chalice": false,
+      "area": "Nightmare Frontier",
+      "weak": [
+        "Arcane",
+        "Bolt",
+        "Head Strikes"
+      ],
+      "res": [
+        "Physical (Legs)"
+      ],
+      "parryable": false,
+      "tip": "Bait its slam attacks, hit the head, and stand still under its crotch when it jumps in phase 3.",
+      "img": "images/bb/bosses/amygdala.jpg",
+      "desc": "A towering Great One with multiple arms and a glowing laser gaze."
+    },
+    {
+      "name": "Martyr Logarius",
+      "dlc": false,
+      "chalice": false,
+      "area": "Forsaken Castle Cainhurst",
+      "weak": [
+        "Parry",
+        "Backstab (Buff Phase)"
+      ],
+      "res": [
+        "Arcane",
+        "Fire"
+      ],
+      "parryable": true,
+      "tip": "Backstab him while he kneels to buff between phases, and shoot the sword he plants in the ground.",
+      "img": "images/bb/bosses/martyr-logarius.jpg",
+      "desc": "Leader of the Executioners guarding the sealed throne of Queen Annalise."
+    },
+    {
+      "name": "The One Reborn",
+      "dlc": false,
+      "chalice": false,
+      "area": "Yahar'gul, Unseen Village",
+      "weak": [
+        "Bolt",
+        "Fire",
+        "Kill Bell Maidens First"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": false,
+      "tip": "Sprint to the far stairs immediately to kill all 6 Bell Maidens on the upper balconies.",
+      "img": "images/bb/bosses/one-reborn.jpg",
+      "desc": "A horrific amalgamation of corpses summoned by the School of Mensis."
+    },
+    {
+      "name": "Celestial Emissary",
+      "dlc": false,
+      "chalice": false,
+      "area": "Upper Cathedral Ward",
+      "weak": [
+        "Bolt",
+        "Thrust",
+        "Fire"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": false,
+      "tip": "Use Shaman Bone Blade to make the crowd turn on each other; spot the real boss by watching which one avoids you.",
+      "img": "images/bb/bosses/celestial-emissary.jpg",
+      "desc": "A collective of Kin beings surrounding a giant metamorphosed emissary."
+    },
+    {
+      "name": "Ebrietas, Daughter of the Cosmos",
+      "dlc": false,
+      "chalice": false,
+      "area": "Altar of Despair",
+      "weak": [
+        "Bolt",
+        "Thrust"
+      ],
+      "res": [
+        "Arcane",
+        "Blood"
+      ],
+      "parryable": false,
+      "tip": "Hug the gap between her two rear tentacles and sprint sideways when she prepares A Call Beyond.",
+      "img": "images/bb/bosses/ebrietas.jpg",
+      "desc": "A left-behind Great One mourning at the Altar of Despair."
+    },
+    {
+      "name": "Micolash, Host of the Nightmare",
+      "dlc": false,
+      "chalice": false,
+      "area": "Nightmare of Mensis",
+      "weak": [
+        "Rapid Poison",
+        "Interrupt Augur"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": true,
+      "tip": "Stay close in phase 2 so he never casts A Call Beyond, and dodge sideways against Augur of Ebrietas.",
+      "img": "images/bb/bosses/micolash.jpg",
+      "desc": "Scholar of Mensis trapped within his own echoing nightmare maze."
+    },
+    {
+      "name": "Mergo's Wet Nurse",
+      "dlc": false,
+      "chalice": false,
+      "area": "Nightmare of Mensis (Lunarium)",
+      "weak": [
+        "Bolt",
+        "Fire",
+        "Stay Behind"
+      ],
+      "res": [
+        "Rapid Poison"
+      ],
+      "parryable": false,
+      "tip": "During the purple fog clone phase, just run around the outer edge of the arena until it ends.",
+      "img": "images/bb/bosses/mergos-wet-nurse.jpg",
+      "desc": "A spectral multi-armed guardian watching over Mergo's cradle."
+    },
+    {
+      "name": "Gehrman, the First Hunter",
+      "dlc": false,
+      "chalice": false,
+      "area": "Hunter's Dream",
+      "weak": [
+        "Parry / Visceral",
+        "Arcane",
+        "Fire"
+      ],
+      "res": [
+        "Blood"
+      ],
+      "parryable": true,
+      "tip": "His scythe slashes have generous parry windows; be aggressive in phase 2 to interrupt his wind-up.",
+      "img": "images/bb/bosses/gehrman.jpg",
+      "desc": "Caretaker of the Hunter's Dream offering mercy or a lethal final duel."
+    },
+    {
+      "name": "Moon Presence",
+      "dlc": false,
+      "chalice": false,
+      "area": "Hunter's Dream (Secret Final Boss)",
+      "weak": [
+        "Bolt",
+        "Fire",
+        "Aggressive Rally"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": false,
+      "tip": "When it reduces you to 1 HP, immediately rush in and attack—you have a huge Rally window to heal back up.",
+      "img": "images/bb/bosses/moon-presence.jpg",
+      "desc": "The enigmatic paleblood Great One behind the Dream itself."
+    },
+    {
+      "name": "Ludwig, the Accursed / Holy Blade",
+      "dlc": true,
+      "chalice": false,
+      "area": "Hunter's Nightmare",
+      "weak": [
+        "Serrated (P1)",
+        "Fire (P1)"
+      ],
+      "res": [
+        "Arcane",
+        "Blood"
+      ],
+      "parryable": false,
+      "tip": "Dodge into his left side in phase 1; in phase 2 watch the sword's vertical/horizontal glow for massive AoEs.",
+      "img": "images/bb/bosses/ludwig.jpg",
+      "desc": "First hunter of the Healing Church twisted into a monstrous equine horror."
+    },
+    {
+      "name": "Living Failures",
+      "dlc": true,
+      "chalice": false,
+      "area": "Research Hall",
+      "weak": [
+        "Bolt",
+        "Fire",
+        "Parry"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": true,
+      "tip": "The cosmic meteor storm always comes from the same direction—hide behind the giant sunflower tree.",
+      "img": "images/bb/bosses/living-failures.jpg",
+      "desc": "Failed attempts by the Healing Church to commune with the cosmos."
+    },
+    {
+      "name": "Lady Maria of the Astral Clocktower",
+      "dlc": true,
+      "chalice": false,
+      "area": "Astral Clocktower",
+      "weak": [
+        "Parry / Visceral",
+        "Bolt",
+        "Arcane"
+      ],
+      "res": [
+        "Blood"
+      ],
+      "parryable": true,
+      "tip": "Dodge forward-left past her blood/fire slashes and keep the pressure on with parries.",
+      "img": "images/bb/bosses/lady-maria.jpg",
+      "desc": "Gehrman’s first student standing vigil over the Fishing Hamlet secret."
+    },
+    {
+      "name": "Laurence, the First Vicar",
+      "dlc": true,
+      "chalice": false,
+      "area": "Hunter's Nightmare (Grand Cathedral)",
+      "weak": [
+        "Serrated",
+        "Bolt",
+        "Arcane"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": false,
+      "tip": "In phase 3 (lava crawl), stay hugged tightly to his right side (his smaller arm) and circle clockwise.",
+      "img": "images/bb/bosses/laurence.jpg",
+      "desc": "Founder of the Healing Church engulfed in eternal clerical flame."
+    },
+    {
+      "name": "Orphan of Kos",
+      "dlc": true,
+      "chalice": false,
+      "area": "Fishing Hamlet Coast",
+      "weak": [
+        "Parry / Backstab",
+        "Fire",
+        "Bolt"
+      ],
+      "res": [
+        "Arcane"
+      ],
+      "parryable": true,
+      "tip": "Fight out in the shallow water so lightning spreads out and you have room to dodge.",
+      "img": "images/bb/bosses/orphan-of-kos.jpg",
+      "desc": "Malformed child of Kos born on the desolate shores of the nightmare."
+    },
+    {
+      "name": "Watchdog of the Old Lords",
+      "dlc": false,
+      "chalice": true,
+      "area": "Pthumeru / Defiled Chalice",
+      "weak": [
+        "Arcane",
+        "Bolt",
+        "Limb Breaks"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": false,
+      "tip": "Bait the horizontal bite, step back, and bonk its nose repeatedly until its armor cracks.",
+      "img": "images/bb/bosses/watchdog.jpg",
+      "desc": "A giant flaming hound guarding the ancient Pthumerian tombs."
+    },
+    {
+      "name": "Defiled Amygdala",
+      "dlc": false,
+      "chalice": true,
+      "area": "Cursed and Defiled Chalice (Layer 3)",
+      "weak": [
+        "Arcane",
+        "Bolt",
+        "Head Strikes"
+      ],
+      "res": [
+        "Physical (Legs)"
+      ],
+      "parryable": false,
+      "tip": "You have 50% HP here—stand right behind its tail and only attack the head after slams or jumps.",
+      "img": "images/bb/bosses/amygdala.jpg",
+      "desc": "A brutal half-HP nightmare encounter required to reach Queen Yharnam."
+    },
+    {
+      "name": "Bloodletting Beast",
+      "dlc": false,
+      "chalice": true,
+      "area": "Great Pthumeru Ihyll (Layer 2)",
+      "weak": [
+        "Fire",
+        "Serrated"
+      ],
+      "res": [
+        "Blood"
+      ],
+      "parryable": false,
+      "tip": "Fight unlocked right under its legs; watch out for its massive delayed ground punch.",
+      "img": "images/bb/bosses/bloodletting-beast.jpg",
+      "desc": "A towering headless horror infected with a grotesque centipede parasite."
+    },
+    {
+      "name": "Pthumerian Descendant",
+      "dlc": false,
+      "chalice": true,
+      "area": "Great Pthumeru Ihyll (Layer 1)",
+      "weak": [
+        "Parry",
+        "Arcane"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": true,
+      "tip": "He throws his sickles through pillars—listen for his grunt and parry his aggressive opening slashes.",
+      "img": "images/bb/bosses/pthumerian-descendant.jpg",
+      "desc": "Relentless ancient guardian wielding twin curved sickles."
+    },
+    {
+      "name": "Pthumerian Elder",
+      "dlc": false,
+      "chalice": true,
+      "area": "Great Pthumeru Ihyll (Layer 2)",
+      "weak": [
+        "Parry",
+        "Bolt"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": true,
+      "tip": "Uses a morphing fire staff and teleports frequently; punish his crossbow and spear swings.",
+      "img": "images/bb/bosses/pthumerian-elder.jpg",
+      "desc": "Master of Pthumerian pyromancy and shifting staff weaponry."
+    },
+    {
+      "name": "Loran Darkbeast",
+      "dlc": false,
+      "chalice": true,
+      "area": "Lower Loran Chalice (Layer 3)",
+      "weak": [
+        "Fire",
+        "Arcane"
+      ],
+      "res": [
+        "Bolt"
+      ],
+      "parryable": false,
+      "tip": "Much faster and larger than Paarl; focus on breaking one leg at a time while playing unlocked.",
+      "img": "images/bb/bosses/darkbeast-paarl.jpg",
+      "desc": "A ferocious, camera-breaking storm of bone and blue lightning."
+    },
+    {
+      "name": "Yharnam, Pthumerian Queen",
+      "dlc": false,
+      "chalice": true,
+      "area": "Great Pthumeru Ihyll (Layer 3)",
+      "weak": [
+        "Parry",
+        "Bolt",
+        "Fire"
+      ],
+      "res": [
+        "Rapid Poison"
+      ],
+      "parryable": true,
+      "tip": "When you hear the baby cry, step back immediately or you will be frozen in place by her blood bind.",
+      "img": "images/bb/bosses/queen-yharnam.jpg",
+      "desc": "The ancient shackled queen at the bottom of the Chalice Dungeons; required for Platinum."
+    },
+    {
+      "name": "Undead Giant",
+      "dlc": false,
+      "chalice": true,
+      "area": "Pthumeru Chalice",
+      "weak": [
+        "Bolt",
+        "Fire",
+        "Pop Tumor/Sore"
+      ],
+      "res": [
+        "Physical"
+      ],
+      "parryable": false,
+      "tip": "Watch for the spinning chain attack and burst the glowing sac on its leg/back for massive damage.",
+      "img": "images/bb/bosses/undead-giant.jpg",
+      "desc": "A towering corpse-giant wielding blades or a club-and-cannon combo."
+    },
+    {
+      "name": "Merciless Watchers",
+      "dlc": false,
+      "chalice": true,
+      "area": "Pthumeru Chalice (Layer 1)",
+      "weak": [
+        "Parry",
+        "Backstab"
+      ],
+      "res": [],
+      "parryable": true,
+      "tip": "Use the central pillars to isolate the shotgun Watcher and parry the melee duo.",
+      "img": "images/bb/bosses/merciless-watchers.jpg",
+      "desc": "A trio of pale Pthumerian sentinels; famous for farming top-tier Cursed Blood Gems."
+    },
+    {
+      "name": "Keeper of the Old Lords",
+      "dlc": false,
+      "chalice": true,
+      "area": "Defiled Chalice (Layer 1)",
+      "weak": [
+        "Parry",
+        "Arcane"
+      ],
+      "res": [
+        "Fire"
+      ],
+      "parryable": true,
+      "tip": "Easy to stun-lock against a wall or parry immediately as she raises her fiery sword.",
+      "img": "images/bb/bosses/keeper-old-lords.jpg",
+      "desc": "An ancient hooded pyromancer guarding the flame-lit layers of the labyrinth."
+    },
+    {
+      "name": "Abhorrent Beast",
+      "dlc": false,
+      "chalice": true,
+      "area": "Ailing Loran / Lower Loran",
+      "weak": [
+        "Poison Knives",
+        "Fire",
+        "Serrated"
+      ],
+      "res": [
+        "Bolt"
+      ],
+      "parryable": false,
+      "tip": "Extremely aggressive; one Poison Knife procs poison reliably while you dodge forward-left.",
+      "img": "images/bb/bosses/abhorrent-beast.jpg",
+      "desc": "A hyper-aggressive lightning-infused beast hiding inside the Loran labyrinths."
+    },
+    {
+      "name": "Loran Silverbeast",
+      "dlc": false,
+      "chalice": true,
+      "area": "Ailing Loran (Layer 1)",
+      "weak": [
+        "Parry",
+        "Fire",
+        "Serrated"
+      ],
+      "res": [
+        "Bolt"
+      ],
+      "parryable": true,
+      "tip": "Parry its opening lunge to end the fight quickly.",
+      "img": "images/bb/bosses/loran-silverbeast.jpg",
+      "desc": "A glowing-eyed silver beast found roaming the sands of Loran."
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Saw Cleaver",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Str",
+      "scaleGrade": "C",
+      "weight": 5,
+      "dlc": false,
+      "serrated": true,
+      "righteous": false,
+      "baseP": 90,
+      "scales": {
+        "s": "C",
+        "d": "D"
+      },
+      "img": "images/bb/weapons/saw-cleaver.jpg",
+      "lore": "Serrated workshop weapon favored for carving beast flesh with rapid transformation combos."
+    },
+    {
+      "name": "Saw Spear",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Skill",
+      "scaleGrade": "C",
+      "weight": 4.5,
+      "dlc": false,
+      "serrated": true,
+      "righteous": false,
+      "baseP": 85,
+      "scales": {
+        "s": "D",
+        "d": "C"
+      },
+      "img": "images/bb/weapons/saw-spear.jpg",
+      "lore": "Serrated in both forms, transforming into a thrusting spear for beast and kin alike."
+    },
+    {
+      "name": "Hunter Axe",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Str",
+      "scaleGrade": "B",
+      "weight": 7,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 98,
+      "scales": {
+        "s": "B",
+        "d": "D"
+      },
+      "img": "images/bb/weapons/hunter-axe.jpg",
+      "lore": "Heavy axe with unmatched rally potential and a devastating charged spin attack."
+    },
+    {
+      "name": "Threaded Cane",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Skill",
+      "scaleGrade": "A",
+      "weight": 3.5,
+      "dlc": false,
+      "serrated": true,
+      "righteous": true,
+      "baseP": 78,
+      "scales": {
+        "s": "E",
+        "d": "A"
+      },
+      "img": "images/bb/weapons/threaded-cane.jpg",
+      "lore": "An elegant gentleman's cane that is righteous in cane form and serrated in whip form."
+    },
+    {
+      "name": "Kirkhammer",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Str",
+      "scaleGrade": "A",
+      "weight": 11,
+      "dlc": false,
+      "serrated": false,
+      "righteous": true,
+      "baseP": 105,
+      "scales": {
+        "s": "A",
+        "d": "E"
+      },
+      "img": "images/bb/weapons/kirkhammer.jpg",
+      "lore": "Silver straight sword that locks into a massive stone warhammer."
+    },
+    {
+      "name": "Ludwig's Holy Blade",
+      "game": "Bloodborne",
+      "type": "Greatsword",
+      "scale": "Quality",
+      "scaleGrade": "B",
+      "weight": 10.5,
+      "dlc": false,
+      "serrated": false,
+      "righteous": true,
+      "baseP": 100,
+      "scales": {
+        "s": "B",
+        "d": "B"
+      },
+      "img": "images/bb/weapons/ludwigs-holy-blade.jpg",
+      "lore": "Ceremonial Healing Church silver sword that expands into a colossal greatsword."
+    },
+    {
+      "name": "Blade of Mercy",
+      "game": "Bloodborne",
+      "type": "Dual Blade",
+      "scale": "Skill",
+      "scaleGrade": "S",
+      "weight": 4,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 60,
+      "baseM": 30,
+      "scales": {
+        "d": "S",
+        "i": "B"
+      },
+      "img": "images/bb/weapons/blade-of-mercy.jpg",
+      "lore": "Siderite daggers forged from the heavens, passed down among Hunters of Hunters."
+    },
+    {
+      "name": "Chikage",
+      "game": "Bloodborne",
+      "type": "Katana",
+      "scale": "Bloodtinge",
+      "scaleGrade": "S",
+      "weight": 4.5,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 92,
+      "scales": {
+        "d": "B",
+        "a": "S"
+      },
+      "img": "images/bb/weapons/chikage.jpg",
+      "lore": "Foreign cane-sword of Cainhurst that drains the wielder's blood for crimson strikes."
+    },
+    {
+      "name": "Burial Blade",
+      "game": "Bloodborne",
+      "type": "Scythe",
+      "scale": "Skill",
+      "scaleGrade": "B",
+      "weight": 8,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 80,
+      "baseM": 30,
+      "scales": {
+        "s": "D",
+        "d": "B",
+        "i": "B"
+      },
+      "img": "images/bb/weapons/burial-blade.jpg",
+      "lore": "Gehrman's signature curved scythe forged from siderite to free hunters from the dream."
+    },
+    {
+      "name": "Logarius' Wheel",
+      "game": "Bloodborne",
+      "type": "Heavy",
+      "scale": "Str",
+      "scaleGrade": "S",
+      "weight": 14,
+      "dlc": false,
+      "serrated": false,
+      "righteous": true,
+      "baseP": 100,
+      "baseM": 25,
+      "scales": {
+        "s": "S",
+        "i": "C"
+      },
+      "img": "images/bb/weapons/logarius-wheel.jpg",
+      "lore": "Executioner weapon bathed in Vileblood gore, awakening arcane fury when spun."
+    },
+    {
+      "name": "Tonitrus",
+      "game": "Bloodborne",
+      "type": "Mace",
+      "scale": "Str",
+      "scaleGrade": "B",
+      "weight": 6,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 80,
+      "baseM": 40,
+      "scales": {
+        "s": "B",
+        "i": "D"
+      },
+      "img": "images/bb/weapons/tonitrus.jpg",
+      "lore": "Archibald's iron mace capable of igniting with fierce blue bolt sparks."
+    },
+    {
+      "name": "Rifle Spear",
+      "game": "Bloodborne",
+      "type": "Spear",
+      "scale": "Skill",
+      "scaleGrade": "B",
+      "weight": 7.5,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 85,
+      "scales": {
+        "s": "D",
+        "d": "B",
+        "a": "B"
+      },
+      "img": "images/bb/weapons/rifle-spear.jpg",
+      "lore": "Powder Keg prototype combining a long thrusting spear with a close-range firearm."
+    },
+    {
+      "name": "Stake Driver",
+      "game": "Bloodborne",
+      "type": "Gauntlet",
+      "scale": "Str",
+      "scaleGrade": "C",
+      "weight": 6.5,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 85,
+      "scales": {
+        "s": "C",
+        "d": "C"
+      },
+      "img": "images/bb/weapons/stake-driver.jpg",
+      "lore": "Powder Keg pile-driver whose charged blast deals legendary single-hit damage."
+    },
+    {
+      "name": "Reiterpallasch",
+      "game": "Bloodborne",
+      "type": "Rapier",
+      "scale": "Skill",
+      "scaleGrade": "B",
+      "weight": 5,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 75,
+      "scales": {
+        "s": "E",
+        "d": "B",
+        "a": "C"
+      },
+      "img": "images/bb/weapons/reiterpallasch.jpg",
+      "lore": "Cainhurst knight rapier with an integrated flintlock pistol."
+    },
+    {
+      "name": "Beast Claw",
+      "game": "Bloodborne",
+      "type": "Claw",
+      "scale": "Str",
+      "scaleGrade": "C",
+      "weight": 4,
+      "dlc": false,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 75,
+      "scales": {
+        "s": "C",
+        "d": "D"
+      },
+      "img": "images/bb/weapons/beast-claw.jpg",
+      "lore": "Irreverent weapon carved from the bones of an undead darkbeast."
+    },
+    {
+      "name": "Whirligig Saw",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Str",
+      "scaleGrade": "S",
+      "weight": 11.5,
+      "dlc": true,
+      "serrated": true,
+      "righteous": false,
+      "baseP": 95,
+      "scales": {
+        "s": "S",
+        "d": "E"
+      },
+      "img": "images/bb/weapons/whirligig-saw.jpg",
+      "lore": "Powder Keg masterpiece transforming a mace into a spinning serrated circular saw."
+    },
+    {
+      "name": "Holy Moonlight Sword",
+      "game": "Bloodborne",
+      "type": "Greatsword",
+      "scale": "Arcane",
+      "scaleGrade": "A",
+      "weight": 11,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 90,
+      "baseM": 50,
+      "scales": {
+        "s": "B",
+        "d": "C",
+        "i": "A"
+      },
+      "img": "images/bb/weapons/holy-moonlight-sword.jpg",
+      "lore": "Ludwig's guiding moonlight, channeling radiant arcane waves across the battlefield."
+    },
+    {
+      "name": "Rakuyo",
+      "game": "Bloodborne",
+      "type": "Dual Blade",
+      "scale": "Skill",
+      "scaleGrade": "A",
+      "weight": 5.5,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 82,
+      "scales": {
+        "d": "A"
+      },
+      "img": "images/bb/weapons/rakuyo.jpg",
+      "lore": "Lady Maria's twin saber-and-dagger blade discarded in the Fishing Hamlet well."
+    },
+    {
+      "name": "Simon's Bowblade",
+      "game": "Bloodborne",
+      "type": "Bow",
+      "scale": "Skill",
+      "scaleGrade": "S",
+      "weight": 5,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 80,
+      "scales": {
+        "d": "S",
+        "a": "S"
+      },
+      "img": "images/bb/weapons/simons-bowblade.jpg",
+      "lore": "Curved hunter sword that bends effortlessly into a Bloodtinge-scaled bow."
+    },
+    {
+      "name": "Bloodletter",
+      "game": "Bloodborne",
+      "type": "Mace",
+      "scale": "Bloodtinge",
+      "scaleGrade": "S",
+      "weight": 9.5,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 90,
+      "scales": {
+        "s": "A",
+        "a": "S"
+      },
+      "img": "images/bb/weapons/bloodletter.jpg",
+      "lore": "Brador's blood-soaked morning star that pierces the wielder to unleash frenzy."
+    },
+    {
+      "name": "Beasthunter Saif",
+      "game": "Bloodborne",
+      "type": "Trick Weapon",
+      "scale": "Skill",
+      "scaleGrade": "B",
+      "weight": 5,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 88,
+      "scales": {
+        "s": "D",
+        "d": "B"
+      },
+      "img": "images/bb/weapons/beasthunter-saif.jpg",
+      "lore": "Old hunter curved blade with aggressive forward-lunging opening slashes."
+    },
+    {
+      "name": "Beast Cutter",
+      "game": "Bloodborne",
+      "type": "Heavy",
+      "scale": "Str",
+      "scaleGrade": "C",
+      "weight": 9.5,
+      "dlc": true,
+      "serrated": true,
+      "righteous": false,
+      "baseP": 92,
+      "scales": {
+        "s": "C",
+        "d": "D"
+      },
+      "img": "images/bb/weapons/beast-cutter.jpg",
+      "lore": "Brutal iron cleaver that splits into a massive long-range serrated whip."
+    },
+    {
+      "name": "Church Pick",
+      "game": "Bloodborne",
+      "type": "Spear",
+      "scale": "Skill",
+      "scaleGrade": "B",
+      "weight": 6,
+      "dlc": true,
+      "serrated": true,
+      "righteous": true,
+      "baseP": 85,
+      "scales": {
+        "s": "D",
+        "d": "B"
+      },
+      "img": "images/bb/weapons/church-pick.jpg",
+      "lore": "Versatile Healing Church pick dealing thrust, serrated, and righteous damage."
+    },
+    {
+      "name": "Boom Hammer",
+      "game": "Bloodborne",
+      "type": "Hammer",
+      "scale": "Str",
+      "scaleGrade": "A",
+      "weight": 9,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 90,
+      "baseF": 40,
+      "scales": {
+        "s": "A",
+        "i": "C"
+      },
+      "img": "images/bb/weapons/boom-hammer.jpg",
+      "lore": "Powder Keg warhammer fitted with a miniature furnace for explosive blows."
+    },
+    {
+      "name": "Amygdalan Arm",
+      "game": "Bloodborne",
+      "type": "Heavy",
+      "scale": "Str",
+      "scaleGrade": "A",
+      "weight": 10.5,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 88,
+      "baseM": 25,
+      "scales": {
+        "s": "A",
+        "i": "C"
+      },
+      "img": "images/bb/weapons/amygdalan-arm.jpg",
+      "lore": "Severed limb of a lesser Amygdala that twitches and whips of its own accord."
+    },
+    {
+      "name": "Kos Parasite",
+      "game": "Bloodborne",
+      "type": "Arcane",
+      "scale": "Arcane",
+      "scaleGrade": "S",
+      "weight": 2,
+      "dlc": true,
+      "serrated": false,
+      "righteous": false,
+      "baseP": 0,
+      "baseM": 60,
+      "scales": {
+        "i": "S"
+      },
+      "img": "images/bb/weapons/kos-parasite.jpg",
+      "lore": "Symbiotic kin organism requiring the Milkweed rune to reveal its true form."
+    }
+  ],
+  "firearms": [
+    {
+      "name": "Torch",
+      "dlc": false,
+      "type": "Torch",
+      "scale": "None",
+      "bullets": 0,
+      "img": "images/bb/firearms/torch.jpg",
+      "lore": "A simple burning torch found in Central Yharnam. Provides light and minor fire damage before obtaining the Hunter's Torch."
+    },
+    {
+      "name": "Hunter Pistol",
+      "dlc": false,
+      "type": "Pistol",
+      "scale": "Bloodtinge (B)",
+      "bullets": 1,
+      "img": "images/bb/firearms/hunter-pistol.jpg",
+      "lore": "Reliable workshop pistol with fast parry timing."
+    },
+    {
+      "name": "Hunter Blunderbuss",
+      "dlc": false,
+      "type": "Shotgun",
+      "scale": "Bloodtinge (D)",
+      "bullets": 1,
+      "img": "images/bb/firearms/hunter-blunderbuss.jpg",
+      "lore": "Wide-spread shotgun that staggers agile foes even if parry timing is slightly early."
+    },
+    {
+      "name": "Repeating Pistol",
+      "dlc": false,
+      "type": "Pistol",
+      "scale": "Bloodtinge (B)",
+      "bullets": 2,
+      "img": "images/bb/firearms/repeating-pistol.jpg",
+      "lore": "Fires two quicksilver bullets at once for high burst damage."
+    },
+    {
+      "name": "Ludwig's Rifle",
+      "dlc": false,
+      "type": "Shotgun",
+      "scale": "Bloodtinge (D)",
+      "bullets": 1,
+      "img": "images/bb/firearms/ludwigs-rifle.jpg",
+      "lore": "Long-barreled church shotgun with narrower spread and longer reach."
+    },
+    {
+      "name": "Evelyn",
+      "dlc": false,
+      "type": "Pistol",
+      "scale": "Bloodtinge (S)",
+      "bullets": 1,
+      "img": "images/bb/firearms/evelyn.jpg",
+      "lore": "Graceful Cainhurst pistol; highest Bloodtinge damage per bullet."
+    },
+    {
+      "name": "Flamesprayer",
+      "dlc": false,
+      "type": "Sprayer",
+      "scale": "Arcane (B)",
+      "bullets": 1,
+      "img": "images/bb/firearms/flamesprayer.jpg",
+      "lore": "Emits a continuous cone of fire; melts early beast bosses."
+    },
+    {
+      "name": "Rosmarinus",
+      "dlc": false,
+      "type": "Sprayer",
+      "scale": "Arcane (S)",
+      "bullets": 1,
+      "img": "images/bb/firearms/rosmarinus.jpg",
+      "lore": "Choir sprayer releasing a holy arcane mist."
+    },
+    {
+      "name": "Cannon",
+      "dlc": false,
+      "type": "Heavy",
+      "scale": "Bloodtinge (D)",
+      "bullets": 12,
+      "img": "images/bb/firearms/cannon.jpg",
+      "lore": "Massive experimental Powder Keg cannon; huge single-shot damage."
+    },
+    {
+      "name": "Wooden Shield",
+      "dlc": false,
+      "type": "Shield",
+      "scale": "None",
+      "bullets": 0,
+      "img": "images/bb/firearms/wooden-shield.jpg",
+      "lore": "A crudely fashioned shield; largely useless against beasts."
+    },
+    {
+      "name": "Hunter's Torch",
+      "dlc": false,
+      "type": "Torch",
+      "scale": "Arcane (D)",
+      "bullets": 0,
+      "img": "images/bb/firearms/hunters-torch.jpg",
+      "lore": "Sturdy workshop torch effective against beasts and dark areas."
+    },
+    {
+      "name": "Fist of Gratia",
+      "dlc": true,
+      "type": "Heavy",
+      "scale": "Str (A)",
+      "bullets": 0,
+      "img": "images/bb/firearms/fist-of-gratia.jpg",
+      "lore": "Chunk of iron used to stagger foes in the left hand without bullets."
+    },
+    {
+      "name": "Loch Shield",
+      "dlc": true,
+      "type": "Shield",
+      "scale": "None",
+      "bullets": 0,
+      "img": "images/bb/firearms/loch-shield.jpg",
+      "lore": "Blue glass shield that heavily reduces incoming arcane/elemental damage."
+    },
+    {
+      "name": "Piercing Rifle",
+      "dlc": true,
+      "type": "Rifle",
+      "scale": "Bloodtinge (B)",
+      "bullets": 1,
+      "img": "images/bb/firearms/piercing-rifle.jpg",
+      "lore": "Shot penetrates through multiple lined-up enemies."
+    },
+    {
+      "name": "Gatling Gun",
+      "dlc": true,
+      "type": "Heavy",
+      "scale": "Bloodtinge (C)",
+      "bullets": 1,
+      "img": "images/bb/firearms/gatling-gun.jpg",
+      "lore": "Rapid-fire mounted gun carried by the old hunter Djura's ally."
+    },
+    {
+      "name": "Church Cannon",
+      "dlc": true,
+      "type": "Heavy",
+      "scale": "Bloodtinge (D)",
+      "bullets": 10,
+      "img": "images/bb/firearms/church-cannon.jpg",
+      "lore": "Fires an arcing mortar shell of blood-infused explosive."
+    }
+  ],
+  "hunterTools": [
+    {
+      "name": "Old Hunter Bone",
+      "arcReq": 15,
+      "bullets": 4,
+      "dlc": false,
+      "effect": "Accelerates dodge roll/quickstep speed (invisible dash)."
+    },
+    {
+      "name": "Beast Roar",
+      "arcReq": 15,
+      "bullets": 2,
+      "dlc": false,
+      "effect": "Emits a shockwave that knocks down foes and deflects projectiles."
+    },
+    {
+      "name": "Empty Phantasm Shell",
+      "arcReq": 15,
+      "bullets": 3,
+      "dlc": false,
+      "effect": "Buffs right-hand weapon with +80 flat Arcane damage."
+    },
+    {
+      "name": "Augur of Ebrietas",
+      "arcReq": 18,
+      "bullets": 1,
+      "dlc": false,
+      "effect": "Summons tentacles that parry and backstab foes."
+    },
+    {
+      "name": "Executioner's Gloves",
+      "arcReq": 20,
+      "bullets": 3,
+      "dlc": false,
+      "effect": "Summons 3 homing vengeful arcane spirits."
+    },
+    {
+      "name": "Choir Bell",
+      "arcReq": 20,
+      "bullets": 7,
+      "dlc": false,
+      "effect": "Heals user and nearby co-op phantoms."
+    },
+    {
+      "name": "Tiny Tonitrus",
+      "arcReq": 25,
+      "bullets": 6,
+      "dlc": false,
+      "effect": "Sends a straight wave of blue bolt lightning."
+    },
+    {
+      "name": "A Call Beyond",
+      "arcReq": 40,
+      "bullets": 7,
+      "dlc": false,
+      "effect": "Creates a miniature exploding star with homing arcane bolts."
+    },
+    {
+      "name": "Messenger's Gift",
+      "arcReq": 10,
+      "bullets": 1,
+      "dlc": false,
+      "effect": "Disguises the hunter as a group of messengers."
+    },
+    {
+      "name": "Blacksky Eye",
+      "arcReq": 16,
+      "bullets": 1,
+      "dlc": true,
+      "effect": "Fires a fast, bullet-efficient arcane projectile."
+    },
+    {
+      "name": "Accursed Brew",
+      "arcReq": 14,
+      "bullets": 2,
+      "dlc": true,
+      "effect": "Throws an exploding skull filled with arcane filth."
+    },
+    {
+      "name": "Madaras Whistle",
+      "arcReq": 0,
+      "btReq": 18,
+      "bullets": 4,
+      "dlc": false,
+      "effect": "Summons a giant serpent from below (scales with Bloodtinge)."
+    }
+  ],
+  "runes": {
+    "caryll": [
+      {
+        "name": "Clawmark",
+        "effect": "Strengthens visceral attacks by +10% / +20% / +30%."
+      },
+      {
+        "name": "Clockwise Metamorphosis",
+        "effect": "Boosts maximum HP by +5% / +10% / +15%."
+      },
+      {
+        "name": "Anti-Clockwise Metamorphosis",
+        "effect": "Boosts maximum Stamina by +10% / +15% / +20%."
+      },
+      {
+        "name": "Moon",
+        "effect": "Increases Blood Echoes gained by +10% / +20% / +30%."
+      },
+      {
+        "name": "Eye",
+        "effect": "Increases Item Discovery by +50 / +70 / +100."
+      },
+      {
+        "name": "Blood Rapture",
+        "effect": "Visceral attacks restore +200 / +250 / +300 HP."
+      },
+      {
+        "name": "Oedon Writhe",
+        "effect": "Visceral attacks restore +1 / +2 / +3 Quicksilver Bullets."
+      },
+      {
+        "name": "Formless Oedon",
+        "effect": "Raises max Quicksilver Bullets by +3 / +4 / +5."
+      },
+      {
+        "name": "Communion",
+        "effect": "Raises max Blood Vials by +1 / +2 / +3 / +4 / +5."
+      },
+      {
+        "name": "Guidance",
+        "effect": "Increases Rally potential by +10% / +20% / +30%."
+      },
+      {
+        "name": "Lake",
+        "effect": "Reduces all physical damage taken by +3% / +5% / +7%."
+      },
+      {
+        "name": "Great Lake",
+        "effect": "Reduces all damage taken (physical & elemental) by +3% / +4% / +5%."
+      },
+      {
+        "name": "Arcane Lake",
+        "effect": "Reduces Arcane damage taken by +5% / +7% / +10%."
+      },
+      {
+        "name": "Fading Lake",
+        "effect": "Reduces Fire damage taken by +5% / +7% / +10%."
+      },
+      {
+        "name": "Dissipating Lake",
+        "effect": "Reduces Bolt damage taken by +5% / +7% / +10%."
+      },
+      {
+        "name": "Clear Deep Sea",
+        "effect": "Increases Slow Poison resistance by +100 / +200 / +300."
+      },
+      {
+        "name": "Stunning Deep Sea",
+        "effect": "Increases Rapid Poison resistance by +100 / +200 / +300."
+      },
+      {
+        "name": "Deep Sea",
+        "effect": "Increases Frenzy resistance by +100 / +200 / +300."
+      },
+      {
+        "name": "Great Deep Sea",
+        "effect": "Increases all resistances (Slow/Rapid Poison & Frenzy) by +50 / +100 / +150."
+      },
+      {
+        "name": "Beast",
+        "effect": "Boosts transformation (Beasthood) & reduces fall damage (+20 / +50 / +100)."
+      },
+      {
+        "name": "Heir",
+        "effect": "Increases Blood Echoes gained from visceral attacks by +30% / +40% / +50%."
+      }
+    ],
+    "oaths": [
+      {
+        "name": "Hunter (Hunter of Hunters)",
+        "effect": "Slightly boosts Stamina recovery speed."
+      },
+      {
+        "name": "Corruption (Cainhurst Vilebloods)",
+        "effect": "Very slowly restores HP when near death."
+      },
+      {
+        "name": "Radiance (Executioners)",
+        "effect": "Slightly increases HP restored by Blood Vials."
+      },
+      {
+        "name": "Impurity (The League)",
+        "effect": "Boosts max HP by +2% during co-op sessions."
+      },
+      {
+        "name": "Milkweed",
+        "effect": "Transforms hunter into a Lumenwood Kin; unlocks Kos Parasite moveset."
+      },
+      {
+        "name": "Beast's Embrace",
+        "effect": "Transforms hunter into a beast; unlocks Beast Claw moveset."
+      }
+    ]
+  },
+  "quests": [
+    {
+      "id": "eileen",
+      "title": "Eileen the Crow (Hunter of Hunters)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Speak to Eileen in the Central Yharnam rafters near the sewer dogs.",
+          "pnr": false
+        },
+        {
+          "text": "Open all 3 main gates in Cathedral Ward and speak with her outside Oedon Chapel.",
+          "pnr": true,
+          "warn": "Entering Forbidden Woods before helping her at Tomb of Oedon turns her permanently hostile later."
+        },
+        {
+          "text": "Help Eileen defeat Henryk at the Tomb of Oedon (avoid friendly fire).",
+          "pnr": false
+        },
+        {
+          "text": "Defeat Rom, the Vacuous Spider to trigger the Blood Moon.",
+          "pnr": false
+        },
+        {
+          "text": "Speak to injured Eileen outside Grand Cathedral and defeat the Bloody Crow of Cainhurst inside.",
+          "pnr": false
+        }
+      ]
+    },
+    {
+      "id": "alfred",
+      "title": "Alfred & Queen Annalise (Vilebloods)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Meet Alfred near the stairs to Old Yharnam and cooperate with him.",
+          "pnr": false
+        },
+        {
+          "text": "Retrieve the Unopened Summons from Forsaken Castle Cainhurst (behind Queen Annalise's throne).",
+          "pnr": false
+        },
+        {
+          "text": "Give the Unopened Summons to Alfred near the Forbidden Woods entrance.",
+          "pnr": true,
+          "warn": "Alfred will kill Queen Annalise; you can revive her later using Queenly Flesh at the Altar of Despair."
+        },
+        {
+          "text": "Return to Cainhurst throne room for Alfred's dialogue, then back to his first meeting spot for the Radiance rune.",
+          "pnr": false
+        }
+      ]
+    },
+    {
+      "id": "cords",
+      "title": "Three Third Umbilical Cords (True Ending)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Cord 1: Old Abandoned Workshop (hidden drop in Cathedral Ward tower).",
+          "pnr": false
+        },
+        {
+          "text": "Cord 2: Mergo's Wet Nurse (guaranteed drop upon defeating her).",
+          "pnr": false
+        },
+        {
+          "text": "Cord 3 (Arianna): Send Arianna to Oedon Chapel BEFORE defeating Rom; find her in the Tomb of Oedon sewer after Micolash.",
+          "pnr": true,
+          "warn": "Do NOT let the Beggar into Oedon Chapel or accept Adella's blood if keeping Arianna alive."
+        },
+        {
+          "text": "Cord 4 (Backup - Iosefka): Enter Iosefka's Clinic via Forbidden Woods AFTER defeating Rom and defeat her.",
+          "pnr": false
+        },
+        {
+          "text": "Consume at least 3 Cords BEFORE confronting Gehrman in the Hunter's Dream.",
+          "pnr": true,
+          "warn": "Consuming them after starting the Gehrman fight will NOT unlock the Moon Presence."
+        }
+      ]
+    },
+    {
+      "id": "gascoigne_girls",
+      "title": "Gascoigne's Daughters (Music Box)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Speak to the young girl at the lit window near Central Yharnam sewers to receive the Tiny Music Box.",
+          "pnr": false
+        },
+        {
+          "text": "Defeat Father Gascoigne and loot the Red Jeweled Brooch on the roof.",
+          "pnr": false
+        },
+        {
+          "text": "Give the Red Jeweled Brooch to the girl (or send her to Oedon Chapel/Iosefka's Clinic).",
+          "pnr": true,
+          "warn": "If sent to Oedon Chapel, she is killed by the Maneater Boar in the sewers."
+        }
+      ]
+    },
+    {
+      "id": "djura",
+      "title": "Retired Hunter Djura (Old Yharnam Peace)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Do NOT kill any beasts in Old Yharnam after entering from Darkbeast Paarl's lamp.",
+          "pnr": true,
+          "warn": "Killing even one beast in front of him re-triggers hostility."
+        },
+        {
+          "text": "Defeat Darkbeast Paarl, open the back shortcut, and climb Djura's tower from behind.",
+          "pnr": false
+        },
+        {
+          "text": "Choose 'Spare the beasts of Old Yharnam' to receive the Powder Keg Hunter Badge and Brush Off Dust gesture.",
+          "pnr": false
+        }
+      ]
+    },
+    {
+      "id": "valtr",
+      "title": "Valtr & The League",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Open the Forbidden Woods elevator shortcut and speak to Valtr inside the shack.",
+          "pnr": false
+        },
+        {
+          "text": "Join The League to receive the Impurity Oath Rune.",
+          "pnr": false
+        },
+        {
+          "text": "Crush 5 Vermin (obtained from co-op bosses or Old Hunters in DLC) and speak to Valtr to receive the Master's Iron Helm.",
+          "pnr": false
+        }
+      ]
+    },
+    {
+      "id": "adeline",
+      "title": "Saint Adeline (Milkweed Rune)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Find Adeline strapped to a chair on the ground floor of the Research Hall (DLC).",
+          "pnr": false
+        },
+        {
+          "text": "Bring her Brain Fluid #1 (rafters near the ceiling beam).",
+          "pnr": false
+        },
+        {
+          "text": "Reload the area and bring Brain Fluid #2 (outside near the giant wheel).",
+          "pnr": false
+        },
+        {
+          "text": "Reload until she turns into a pulsing head, strike her gently to receive Brain Fluid #3, give it to her for the Milkweed Rune.",
+          "pnr": false
+        }
+      ]
+    },
+    {
+      "id": "simon",
+      "title": "Simon the Harrowed (Bowblade & Bloodletter Key)",
+      "game": "Bloodborne",
+      "steps": [
+        {
+          "text": "Meet Simon inside the shortcut building near the first Hunter's Nightmare lamp.",
+          "pnr": false
+        },
+        {
+          "text": "Speak to him again after defeating Ludwig in the Underground Corpse Pile.",
+          "pnr": false
+        },
+        {
+          "text": "Find Simon wounded in the Fishing Hamlet Hut (Lighthouse Hut lamp).",
+          "pnr": false
+        },
+        {
+          "text": "Receive Simon's Bowblade and the Underground Cell Inner Chamber Key to unlock Brador's cell.",
+          "pnr": false
+        }
+      ]
+    }
+  ],
+  "trophies": [
+    {
+      "id": "bb_plat",
+      "name": "Bloodborne",
+      "desc": "All trophies acquired. Hats off!"
+    },
+    {
+      "id": "bb_end1",
+      "name": "Yharnam Sunrise",
+      "desc": "Submit your life to Gehrman."
+    },
+    {
+      "id": "bb_end2",
+      "name": "Honouring Wishes",
+      "desc": "Defeat Gehrman and take his place."
+    },
+    {
+      "id": "bb_end3",
+      "name": "Childhood's Beginning",
+      "desc": "Consume three Third Umbilical Cords and defeat Moon Presence."
+    },
+    {
+      "id": "bb_queen",
+      "name": "Yharnam, Pthumerian Queen",
+      "desc": "Defeat the Pthumerian Queen in Great Pthumeru Ihyll."
+    },
+    {
+      "id": "bb_weapons",
+      "name": "Hunter's Essence",
+      "desc": "Acquire all base-game trick weapons and firearms."
+    },
+    {
+      "id": "bb_tools",
+      "name": "Hunter's Craft",
+      "desc": "Acquire all base-game Hunter Tools."
+    },
+    {
+      "id": "bb_gem",
+      "name": "Blood Gem Master",
+      "desc": "Acquire an extremely precious Blood Gem (Rating 15+)."
+    }
+  ],
+  "ngPlusChecklist": [
+    "Collect both Blood Rocks: Nightmare of Mensis (main game) and Fishing Hamlet (DLC).",
+    "Complete The Old Hunters DLC before beating Gehrman—NG+ starts IMMEDIATELY after the final boss!",
+    "Consume Three Third Umbilical Cords if aiming for Childhood's Beginning.",
+    "Collect all 9 base-game & 3 DLC Hunter Tools and optional Caryll Runes before resetting.",
+    "Buy extra Blood Vials, Quicksilver Bullets, and Fire/Bolt Paper while prices are lower."
+  ],
+  "attire": [
+    {
+      "name": "Hunter Set",
+      "dlc": false,
+      "focus": "Balanced",
+      "img": "images/bb/attire/hunter-set.jpg",
+      "lore": "Standard attire of Yharnam hunters, crafted from tough weathered leather."
+    },
+    {
+      "name": "Charred Hunter Set",
+      "dlc": false,
+      "focus": "Fire Resistance",
+      "img": "images/bb/attire/charred-hunter-set.jpg",
+      "lore": "Old Yharnam hunter garb treated to resist flame and ash."
+    },
+    {
+      "name": "Henryk's Hunter Set",
+      "dlc": false,
+      "focus": "Bolt Resistance",
+      "img": "images/bb/attire/henryks-set.jpg",
+      "lore": "Distinctive yellow hunter attire prized for its high bolt defense against Darkbeasts."
+    },
+    {
+      "name": "White Church Set",
+      "dlc": false,
+      "focus": "Poison & Frenzy Resistance",
+      "img": "images/bb/attire/white-church-set.jpg",
+      "lore": "Special vestments worn by Healing Church doctors investigating the scourge."
+    },
+    {
+      "name": "Knight's Set",
+      "dlc": false,
+      "focus": "Bloodtinge / Arcane",
+      "img": "images/bb/attire/knights-set.jpg",
+      "lore": "Aristocratic garb of Cainhurst Castle knights."
+    },
+    {
+      "name": "Cainhurst Set",
+      "dlc": false,
+      "focus": "Physical / Blood",
+      "img": "images/bb/attire/cainhurst-set.jpg",
+      "lore": "Ornate fluted silver plate armor worn by the Royal Guards of Cainhurst."
+    },
+    {
+      "name": "Ashen Hunter Set",
+      "dlc": false,
+      "focus": "Beasthood & Frenzy",
+      "img": "images/bb/attire/ashen-hunter-set.jpg",
+      "lore": "Garb of the retired hunter Djura, offering top frenzy resistance."
+    },
+    {
+      "name": "Crowfeather Set",
+      "dlc": false,
+      "focus": "Thrust & Frenzy",
+      "img": "images/bb/attire/crowfeather-set.jpg",
+      "lore": "Feathered cloak worn by Eileen the Crow, Hunter of Hunters."
+    },
+    {
+      "name": "Maria Hunter Set",
+      "dlc": true,
+      "focus": "Blood & Balanced",
+      "img": "images/bb/attire/maria-set.jpg",
+      "lore": "Elegant Cainhurst-style hunter attire worn by Lady Maria of the Astral Clocktower."
+    },
+    {
+      "name": "Brador's Set",
+      "dlc": true,
+      "focus": "Beasthood & Cold",
+      "img": "images/bb/attire/bradors-set.jpg",
+      "lore": "Gruesome beast-hide garb worn by the Healing Church assassin Brador."
+    }
+  ]
+}
